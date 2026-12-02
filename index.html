@@ -114,7 +114,7 @@ tr.alt{cursor:pointer}tr.alt:hover td{background:var(--acc-soft)}
       <li>購入価を入れると薬価差を計算します。入れた購入価は<b>この端末の中だけ</b>に保存され、外には送られません。</li>
     </ul>
     <div class="xbox">📢 限定出荷・供給停止・販売中止の<b>毎朝の変化</b>と、メーカーのお知らせはXで配信中:
-      <a href="https://x.com/shukka_watch" target="_blank" rel="noopener">出荷調整ウォッチ(@shukka_watch)</a></div>
+      <a href="https://x.com/shukka_watch" target="_blank" rel="noopener">薬局ニュースウォッチ(@shukka_watch)</a></div>
     <div class="xbox">🧮 薬・錠数・日数を入れると、調剤基本料や加算を含めた<b>調剤料金の概算</b>と1〜3割の自己負担が出せます:
       <a href="calc.html">調剤料金 概算計算(2026年度点数)</a></div>
     <div class="xbox">📝 年末年始のお休み・メーカー変更の説明カードなど、<b>薬局の掲示物・お知らせ</b>を薬局名と日付を入れるだけで作れます(A4印刷とLINE用の短文):
@@ -275,7 +275,7 @@ fetch("data.json").then(r => { if (!r.ok) throw new Error(r.status); return r.js
     <p>広告なし・無料。購入価などの入力内容はこの端末のブラウザにだけ保存され、送信されません。</p>
     <p>調剤料金の概算はこちら:<a href="calc.html">調剤料金 概算計算</a></p>
     <p>掲示物・お知らせのひな形はこちら:<a href="keiji.html">薬局の掲示物ひな形</a></p>
-    <p>毎朝の出荷状況の変化はXで配信しています:<a href="https://x.com/shukka_watch" target="_blank" rel="noopener">出荷調整ウォッチ(@shukka_watch)</a></p>`;
+    <p>毎朝の出荷状況の変化はXで配信しています:<a href="https://x.com/shukka_watch" target="_blank" rel="noopener">薬局ニュースウォッチ(@shukka_watch)</a></p>`;
   $("#q").disabled = false; $("#q").focus();
   // URLの ?q=検索語 で開いたときは、その語で検索した状態にする(Xの投稿などからのリンク用)
   try { const q0 = new URLSearchParams(location.search).get("q"); if (q0) $("#q").value = q0.slice(0, 100); } catch (e) {}
