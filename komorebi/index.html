@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>こもれび薬局｜薬局ホームページ制作デモ</title><meta name="description" content="架空のこもれび薬局を使った、調剤薬局ホームページの完成見本です。">
+<link rel="stylesheet" href="style.css"></head><body id="top">
+<div class="demo">制作デモです。薬局名・住所・電話番号・薬剤師・営業時間はすべて架空の設定です。</div>
+<header class="site"><div class="wrap bar">
+<a class="brand" href="index.html"><span aria-hidden="true">✳</span>こもれび薬局</a>
+<nav class="main" aria-label="メニュー"><a href="index.html#news">お知らせ</a><a href="index.html#service">サービス</a><a href="index.html#rx">処方箋の事前送信</a><a href="index.html#hours">営業時間</a><a href="index.html#staff">薬剤師紹介</a><a href="index.html#faq">よくある質問</a><a href="notice.html">掲示事項</a></nav>
+<a class="tel" href="tel:0000000000">☎ 00-0000-0000<small>受付 平日 9:00–18:30（デモ）</small></a>
+</div></header>
+
+<main>
+<section class="wrap hero" aria-labelledby="t">
+<div><div id="status" class="status" role="status"><span class="dot"></span><b>営業状況を確認中</b></div>
+<h1 id="t">まちの薬局で、<br>お薬のご相談を。</h1>
+<p class="lead">処方箋のお受け取り、飲み方や残薬のご相談、在宅のお薬のこと。薬剤師が一人ひとりの暮らしに合わせてお応えします。</p>
+<div class="cta"><a class="btn warm" href="#rx">処方箋を事前に送る</a><a class="btn sub" href="#hours">営業時間・アクセス</a></div></div>
+<img src="hero.jpg" width="1200" height="900" alt="木目の入口と植栽がある薬局の外観イメージ（架空）">
+</section>
+
+<section id="news" class="block band"><div class="wrap"><h2>お知らせ</h2><p class="sub">休業日や体制の変更はこちらでお知らせします。</p>
+<ul class="news">
+<li><time>2026.12.15</time><span class="tag">営業</span><span>年末年始の営業日のお知らせ（12/29〜1/3はお休みです）</span></li>
+<li><time>2026.12.01</time><span class="tag">体制</span><span>マイナ保険証での受付に対応しています。<a href="notice.html">掲示事項</a>をご覧ください</span></li>
+<li><time>2026.11.10</time><span class="tag">お知らせ</span><span>インフルエンザ流行期のマスク着用のお願い</span></li>
+</ul></div></section>
+
+<section id="service" class="block wrap"><h2>こもれび薬局のサービス</h2><p class="sub">お薬を渡すだけでなく、安心して続けられるお手伝いをします。</p>
+<div class="grid3">
+<div class="card"><div class="ico" aria-hidden="true">💊</div><h3>処方箋の受付・調剤</h3><p>近隣の医療機関の処方箋に対応。待ち時間を減らすため事前送信もできます。</p></div>
+<div class="card"><div class="ico" aria-hidden="true">📒</div><h3>お薬の相談・残薬調整</h3><p>飲み忘れや余ったお薬、飲み合わせの不安をお聞きします。</p></div>
+<div class="card"><div class="ico" aria-hidden="true">🏠</div><h3>在宅訪問</h3><p>通院が難しい方のご自宅・施設へ訪問します（要相談）。</p></div>
+<div class="card"><div class="ico" aria-hidden="true">🪪</div><h3>マイナ保険証に対応</h3><p>顔認証付きカードリーダーで受付できます。</p></div>
+<div class="card"><div class="ico" aria-hidden="true">🌿</div><h3>ジェネリック医薬品の相談</h3><p>先発品との違いや自己負担の目安をご説明します。</p></div>
+<div class="card"><div class="ico" aria-hidden="true">🌙</div><h3>夜間・休日の連絡</h3><p>お薬のことでお困りの際の連絡方法を掲示しています。</p></div>
+</div></section>
+
+<section class="block band"><div class="wrap"><h2>ご利用の流れ</h2><p class="sub">はじめての方も、この順番で大丈夫です。</p>
+<ol class="steps"><li><h3>処方箋を受け取る</h3><p class="small">医療機関で処方箋をもらいます。</p></li><li><h3>事前送信（任意）</h3><p class="small">このページから送ると、準備して待てます。</p></li><li><h3>来局・受付</h3><p class="small">マイナ保険証またはお薬手帳をお出しください。</p></li><li><h3>お薬の説明</h3><p class="small">飲み方や注意点をご説明します。</p></li></ol></div></section>
+
+<section id="rx" class="block wrap"><div class="grid2"><div><h2>処方箋の事前送信</h2><p class="sub">待ち時間を短くするためのご案内です。</p>
+<p>お名前と電話番号をお知らせください。処方箋の画像はLINEまたはFAXで受け付ける想定です（デモでは送信されません）。</p>
+<p class="small">※ 実際の運用では、個人情報を扱うため送信先・保存方法・同意文をご契約の薬局と決めて設定します。</p></div>
+<form id="rx" class="rx card" novalidate><div><label for="n">お名前</label><input id="n" required autocomplete="name"><div class="err" aria-live="polite"></div></div>
+<div><label for="p">電話番号</label><input id="p" type="tel" required autocomplete="tel" placeholder="例 00-0000-0000"><div class="err" aria-live="polite"></div></div>
+<div><label for="m">ご要望（任意）</label><textarea id="m" rows="3"></textarea></div>
+<button class="btn warm" type="submit" style="margin-top:14px">送信する（デモ）</button>
+<div id="rxok" class="ok" tabindex="-1" role="status">デモのため送信されていません。実際の運用では「準備ができたらご連絡します」と表示します。</div></form></div></section>
+
+<section id="hours" class="block band"><div class="wrap"><h2>営業時間・アクセス</h2><p class="sub">今日の曜日は色がついています。</p>
+<div class="grid2"><div class="card"><table class="sch" aria-label="営業時間"><thead><tr><th scope="col">時間</th><th data-d="1" scope="col">月</th><th data-d="2" scope="col">火</th><th data-d="3" scope="col">水</th><th data-d="4" scope="col">木</th><th data-d="5" scope="col">金</th><th data-d="6" scope="col">土</th><th data-d="0" scope="col">日祝</th></tr></thead><tbody>
+<tr><th scope="row">9:00–13:00</th><td data-d="1">○</td><td data-d="2">○</td><td data-d="3">○</td><td data-d="4">○</td><td data-d="5">○</td><td data-d="6">○</td><td data-d="0">休</td></tr>
+<tr><th scope="row">14:00–18:30</th><td data-d="1">○</td><td data-d="2">○</td><td data-d="3">○</td><td data-d="4">休</td><td data-d="5">○</td><td data-d="6">休</td><td data-d="0">休</td></tr></tbody></table>
+<p class="small" style="margin-top:10px">木曜・土曜は午前のみ。祝日・年末年始はお休みです。</p></div>
+<div><div class="map" role="img" aria-label="地図の表示位置（実際はGoogleマップを埋め込みます）">ここにGoogleマップを埋め込みます<br>（実際の住所で設定）</div>
+<p><strong>こもれび駅 東口から徒歩3分</strong><br><span class="small">緑道沿いの1階。入口は段差なし、駐車場2台（架空）。</span></p></div></div></div></section>
+
+<section id="staff" class="block wrap"><h2>薬剤師紹介</h2><p class="sub">「信頼できる薬剤師だから」がかかりつけ選びの一番の理由です。顔と人柄が伝わる紹介を載せます。</p>
+<div class="grid2"><div class="card staff"><div class="avatar" aria-hidden="true">🙂</div><div><h3>管理薬剤師　青木 みどり（架空）</h3><p class="small">薬剤師歴12年。在宅と高齢の方のお薬管理が得意です。「どんな小さなことでも」お声がけください。</p></div></div>
+<div class="card staff"><div class="avatar" aria-hidden="true">🙂</div><div><h3>薬剤師　森田 こう（架空）</h3><p class="small">お子さんのお薬や、ジェネリックの切り替え相談を担当しています。</p></div></div></div></section>
+
+<section id="faq" class="block band"><div class="wrap"><h2>よくある質問</h2><p class="sub">来局前の不安にお答えします。</p>
+<details><summary>お薬手帳を持っていない場合は？</summary><p>受付でお伝えください。いつも飲んでいるお薬が分かるものがあればお持ちください。手帳はその場でお作りできます。</p></details>
+<details><summary>他の病院の処方箋でも受け付けてもらえますか？</summary><p>どの医療機関の処方箋でも受け付けます。在庫のないお薬は取り寄せになる場合があります。</p></details>
+<details><summary>残っているお薬の相談はできますか？</summary><p>薬の名前や残りの量が分かるとご相談しやすくなります。</p></details>
+<details><summary>マイナ保険証は使えますか？</summary><p>使えます。資格確認書や従来の保険証の確認方法は<a href="notice.html">掲示事項</a>をご覧ください。</p></details></div></section>
+</main><footer><div class="wrap"><p><strong>こもれび薬局</strong>（架空）</p><p class="small" style="color:#cfe6da">〒000-0000 〇〇県〇〇市こもれび町1-2-3（架空）</p>
+<p><a href="notice.html">掲示事項</a> ｜ <a href="notice.html#privacy">個人情報の取り扱い</a> ｜ <a href="../about.html">この制作例について（薬局DXサポート）</a></p>
+<p class="small" style="color:#cfe6da">&copy; 薬局ホームページ制作デモ</p></div></footer><script src="script.js"></script></body></html>
