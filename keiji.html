@@ -86,7 +86,7 @@ footer{color:var(--sub);font-size:12px;border-top:1px solid var(--line);margin-t
 .cards .cb{font-size:13.5pt;line-height:1.7}
 .cards .cb p{margin:0 0 3mm}
 .cards .cf{margin-top:auto;font-size:12pt;text-align:right;color:#333}
-@media print{
+@media print{ .toast{display:none!important}
   @page{size:A4 portrait;margin:0}
   html,body{background:#fff!important}
   main{padding:0;max-width:none}
@@ -141,7 +141,7 @@ footer{color:var(--sub);font-size:12px;border-top:1px solid var(--line);margin-t
       <h2>お店の方へのメモ(印刷されません)</h2>
       <div class="memo" id="memo"></div>
       <div class="src" id="src" style="margin-top:8px"></div>
-      <div class="warn">制度に関する内容は、掲示の前に出典のページで最新の情報をご確認ください。文面は薬剤師が確認してからお使いください。</div>
+      <div class="warn">出典確認日 2026年12月28日。制度に関する内容は、掲示の前に出典のページで最新の情報をご確認ください。文面は薬剤師が確認してからお使いください。</div>
     </div>
   </div>
 </div>
@@ -163,8 +163,8 @@ const T = [];
 // ここより上(最初の //@@ まで)は、どちらの版にも入る共通部品。
 const SRC = {
   kinou: ["厚生労働省「薬局機能情報提供制度について(薬局事業者向けページ)」", "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/kinoujouhou/index_00003.html"],
-  gmis: ["厚生労働省「医療機能・薬局機能情報提供制度 随時報告操作マニュアル」(PDF)", "https://www.mhlw.go.jp/content/001355815.pdf"],
-  houkoku: ["厚生労働省「医療機能情報提供制度・薬局機能情報提供制度 報告事項説明資料 薬局版」(PDF)", "https://www.mhlw.go.jp/content/001620556.pdf"],
+  gmis: ["厚生労働省「医療機能・薬局機能情報提供制度 随時報告操作マニュアル」(PDF)", "https://www.mhlw.go.jp/content/001780380.pdf"],
+  houkoku: ["厚生労働省「医療機能情報提供制度・薬局機能情報提供制度 報告事項説明資料 薬局版」(PDF)", "https://www.mhlw.go.jp/content/001780422.pdf"],
   geQA: ["厚生労働省「ジェネリック医薬品への疑問に答えます ～ジェネリック医薬品Q&A～」(PDF)", "https://www.mhlw.go.jp/bunya/iryou/kouhatu-iyaku/dl/02_09.pdf"],
   ge: ["厚生労働省「ジェネリック医薬品(後発医薬品)の使用促進について」", "https://www.mhlw.go.jp/seisaku/2012/03/01.html"],
   maina: ["厚生労働省「医療機関・薬局では、マイナ保険証か資格確認書をご提示ください」", "https://www.mhlw.go.jp/stf/web_magazine/closeup/50.html"],
@@ -177,8 +177,8 @@ const SRC = {
   techo: ["厚生労働省「お薬手帳について」(PDF)", "https://www.mhlw.go.jp/content/001332913.pdf"],
   techoMag: ["厚生労働省 広報誌「厚生労働」2023年9月号 特集", "https://www.mhlw.go.jp/stf/houdou_kouhou/kouhou_shuppan/magazine/202309_001.html"],
   seki: ["厚生労働省「咳エチケット」", "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000187997.html"],
-  ryotan: ["e-Gov法令検索「保険医療機関及び保険医療養担当規則」(第20条 処方箋の使用期間)", "https://laws.e-gov.go.jp/law/332M50000100015"],
-  kyotaku: ["厚生労働省 社会保障審議会介護給付費分科会 資料「居宅療養管理指導」(PDF)", "https://www.mhlw.go.jp/content/12300000/001164128.pdf"],
+  ryotan: ["e-Gov法令検索「保険医療機関及び保険医療養担当規則」(第20条 処方箋・リフィル処方箋の使用期間)", "https://laws.e-gov.go.jp/law/332M50000100015#Mp-At_20"],
+  kyotaku: ["厚生労働省「指定居宅サービスに要する費用の額の算定に関する基準」居宅療養管理指導費（薬剤師）", "https://www.mhlw.go.jp/web/t_doc?dataId=82aa0253&dataType=0"],
   kyujin: ["厚生労働省「2024年4月から、労働者の募集や職業紹介事業者への求人の申込みの際、明示しなければならない労働条件が追加されます。」(PDF)", "https://www.mhlw.go.jp/content/001114110.pdf"],
   kyujinPage: ["厚生労働省「職業安定法施行規則改正(労働条件明示等)」", "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/haken-shoukai/r0604anteisokukaisei1.html"],
 };
@@ -213,9 +213,9 @@ ${H.fd(v.start)}〜${H.fd(v.end)}はお休みです。${H.fd(v.open)}から通�
 ${sline(v)}`,
   memo: [
     "年や曜日は、入れた日付から自動で付きます。",
-    "患者さんが医療情報ネット(ナビイ)で調べたときのために、休業の予定はG-MISからも登録できます(「臨時休診(休業・閉店)」の機能。操作は下のマニュアル)。年末年始は、報告項目の「その他の閉店日」にもあたります。",
+    "患者さんが医療情報ネット(ナビイ)で調べたときのために、休業の予定はG-MISからも登録できます(「臨時休診(休業・閉店)」の機能。操作は下のマニュアル)。報告事項説明資料の「その他の閉店日」には、年末年始の休業が例示されています。",
   ],
-  src: [SRC.kinou, SRC.gmis],
+  src: [SRC.kinou, SRC.gmis, SRC.houkoku],
 });
 
 
@@ -223,7 +223,7 @@ T.push({id:"rinji",cat:"お休み・営業時間",title:"臨時休業",desc:"研
 
 T.push({id:"jikan",cat:"お休み・営業時間",title:"営業時間の変更",desc:"変更日と、変更前・変更後の時間を並べて表示",locked:true});
 
-T.push({id:"maker",cat:"お薬のご説明",title:"メーカーが変わる説明カード",desc:"出荷調整などで別メーカーの同じ薬を渡すとき(A4に4枚)",
+T.push({id:"maker",cat:"お薬のご説明",title:"メーカーが変わる説明カード",desc:"成分・規格・服用量・回数が変わらない場合のみ使用してください。出荷調整などで別メーカーの同じ薬を渡すとき(A4に4枚)",
   fields: [
     {k:"why",  l:"理由", t:"select", o:["お薬の出荷が少なくなっているため","いつものお薬の販売が終わったため","(理由を書かない)"]},
     {k:"drug", l:"お薬の名前(任意・空なら書かない)", t:"text", d:"", ph:"例:〇〇錠5mg"},
@@ -272,7 +272,7 @@ ${sline(v)}`,
 });
 
 
-T.push({id:"denshi",cat:"制度のご案内",title:"電子処方箋の案内",desc:"電子処方箋の受付のしかた(マイナ保険証/引換番号)",locked:true});
+T.push({id:"denshi",cat:"制度のご案内",title:"電子処方箋の案内",desc:"電子処方箋に対応する場合のみ使用してください。電子処方箋の受付のしかた(マイナ保険証/引換番号)",locked:true});
 
 T.push({id:"otc",cat:"制度のご案内",title:"OTC類似薬の別途負担(2027年3月〜)",desc:"市販薬と成分が同じ一部の薬に、薬剤費の4分の1の別途負担",locked:true});
 
@@ -284,11 +284,11 @@ T.push({id:"generic",cat:"お薬のご説明",title:"ジェネリック医薬品
 
 T.push({id:"kigen",cat:"お薬のご説明",title:"処方箋の有効期限",desc:"「交付日を含めて4日以内」を、日付の例つきで",locked:true});
 
-T.push({id:"kansen",cat:"店内・その他",title:"感染対策のお願い",desc:"咳エチケット・発熱時の申し出・車での待機など",locked:true});
+T.push({id:"kansen",cat:"店内・その他",title:"感染対策のお願い",desc:"換気などの記載は実際の対策に合わせてください。咳エチケット・発熱時の申し出・車での待機など",locked:true});
 
-T.push({id:"zaitaku",cat:"店内・その他",title:"在宅訪問(お薬のお届け)",desc:"通院が難しい方のご自宅・施設へ薬剤師が伺う案内",locked:true});
+T.push({id:"zaitaku",cat:"店内・その他",title:"在宅訪問(お薬のお届け)",desc:"通院が難しい方のご自宅へ薬剤師が伺う案内",locked:true});
 
-T.push({id:"kyujin",cat:"店内・その他",title:"スタッフ募集(求人)",desc:"募集のときに明示が必要な労働条件の欄つき",locked:true});
+T.push({id:"kyujin",cat:"店内・その他",title:"スタッフ募集(求人)",desc:"賃金・残業時間は架空例です。掲載前に、実際の賃金・残業時間・勤務地・連絡先に書き換えてください。募集のときに明示が必要な労働条件の欄つき",locked:true});
 
 
 /* ---------- 道具 ---------- */
@@ -320,7 +320,7 @@ applyTheme();
 
 /* ---------- 共通の入力欄 ---------- */
 const COMMON = [
-  {k:"name", l:"薬局名", t:"text", d:"みどりの木薬局", ph:"例:みどりの木薬局"},
+  {k:"name", l:"薬局名", t:"text", d:"（薬局名を入力）", ph:"（薬局名を入力）"},
   {k:"tel",  l:"電話番号", t:"tel", d:"03-0000-0000"},
   {k:"hours",l:"ふだんの営業時間(短く)", t:"text", d:"月〜金 9:00〜18:00/土 9:00〜13:00", ph:"例:月〜金 9:00〜18:00"},
   {k:"sign", l:"LINE・HP用の結び(任意)", t:"text", d:"", ph:"例:ご不明な点はお気軽にどうぞ。"},
