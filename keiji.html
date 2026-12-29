@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>薬局の掲示物ひな形(無料お試し版)</title>
 <meta name="description" content="調剤薬局の掲示物・お知らせのひな形。薬局名や日付を入れるだけで、A4の掲示用とLINE・ホームページ用の短文ができます。入力は端末の中だけで使われます。">
+<link rel="canonical" href="https://shun600124.github.io/yakka-search/keiji.html">
+<meta property="og:title" content="薬局の掲示物ひな形(無料お試し版)">
+<meta property="og:description" content="調剤薬局の掲示物・お知らせのひな形。薬局名や日付を入れるだけで、A4の掲示用とLINE・ホームページ用の短文ができます。入力は端末の中だけで使われます。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shun600124.github.io/yakka-search/keiji.html">
+<meta property="og:site_name" content="薬局DXサポート">
+<meta property="og:image" content="https://shun600124.github.io/yakka-search/ogp/keiji.png">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root{
   --bg:#f3f6f4;--card:#ffffff;--ink:#17221c;--sub:#5a6a61;--line:#dbe3de;
@@ -94,6 +102,13 @@ footer{color:var(--sub);font-size:12px;border-top:1px solid var(--line);margin-t
   .pv{border:0;border-radius:0;height:auto!important;overflow:visible;background:#fff}
   .paper{position:relative;transform:none!important}
 }
+
+.related-tools{display:flex;flex-wrap:wrap;gap:6px 18px;margin:28px auto 16px;border-top:1px solid #809b974f;padding:18px 0;font-size:15px;line-height:1.6}
+.related-tools strong,.related-tools a:last-child{flex-basis:100%}
+.related-tools a{color:inherit;text-decoration:underline;text-underline-offset:3px;padding:6px 0}
+.related-tools a:last-child{font-weight:bold;border-top:1px solid #809b974f;padding-top:12px;margin-top:6px}
+@media print{.related-tools{display:none!important}}
+
 </style>
 </head>
 <body>
@@ -102,7 +117,6 @@ footer{color:var(--sub);font-size:12px;border-top:1px solid var(--line);margin-t
   <div class="theme"><label>表示 <select id="theme"><option value="">端末に合わせる</option><option value="light">明るい</option><option value="dark">暗い</option></select></label></div>
   <h1>薬局の掲示物ひな形<span class="badge" id="edition"></span></h1>
   <p class="muted">薬局名や日付を入れるだけで、<b>A4の掲示用</b>と<b>LINE・ホームページ用の短文</b>ができます。入れた内容は<b>この端末の中だけ</b>で使われ、外には送られません。曜日は自動で付きます。</p>
-  <p class="muted"><a href="./">← 薬価・出荷状況しらべ(検索)へ</a> ・ <a href="calc.html">調剤料金 概算計算</a></p>
   <div id="promo"></div>
 
   <div class="card">
@@ -147,15 +161,24 @@ footer{color:var(--sub);font-size:12px;border-top:1px solid var(--line);margin-t
 </div>
 
 <footer class="noprint">
-  文面は厚生労働省などの公開情報をもとにしています(各ひな形の「出典」をご覧ください)。制度は変わることがあるため、掲示の前に出典で最新の情報を確かめ、薬剤師が確認してからお使いください。<br>作成:<a href="https://shun600124.github.io/yakka-search/" target="_blank" rel="noopener">薬価・出荷状況しらべ</a> / 𝕏 <a href="https://x.com/shukka_watch" target="_blank" rel="noopener">@shukka_watch</a>
+  文面は厚生労働省などの公開情報をもとにしています(各ひな形の「出典」をご覧ください)。制度は変わることがあるため、掲示の前に出典で最新の情報を確かめ、薬剤師が確認してからお使いください。<br>作成:薬価・出荷状況しらべ / 𝕏 <a href="https://x.com/shukka_watch" target="_blank" rel="noopener">@shukka_watch</a>
 </footer>
+<nav class="related-tools noprint" aria-label="ほかの無料ツールとご相談">
+<strong>ほかの無料ツール</strong>
+<a href="./">薬価・出荷状況しらべ</a>
+<a href="calc.html">調剤料金の概算計算</a>
+<a href="kijun.html">施設基準・加算の要件チェック表</a>
+<a href="qa-chozai.html">調剤の疑義解釈検索</a>
+<a href="yakkyoku-suuji.html">数字で見る薬局業界</a>
+<a href="about.html">業務改善の相談</a>
+</nav>
 </main>
 <div class="toast" id="toast"></div>
 
 <script>
 "use strict";
 const EDITION = "free";       // "free" か "full"
-const BUY_URL = "";       // 完全版の販売ページ(未定なら空)
+const BUY_URL = "https://note.com/wise_hornet2997/n/nacc530f532d8";
 const T = [];
 // ひな形の中身。build.mjs が engine.html の /*__TEMPLATES__*/ に流し込む。
 // 「//@@ id|分類|題名|説明|free」の行から次の「//@@」までが1つのひな形。
@@ -375,7 +398,7 @@ function select(id, scroll){
   $("#etitle").textContent = "ひな形:" + cur.title;
   const fbox = $("#fields"); fbox.innerHTML = "";
   if(cur.locked){
-    $("#lockmsg").innerHTML = `<div class="warn">このひな形は<b>完全版</b>で使えます。${BUY_URL? `<a href="${esc(BUY_URL)}" target="_blank" rel="noopener">完全版のご案内を見る</a>` : "完全版の販売ページは準備中です。"}</div>`;
+    $("#lockmsg").innerHTML = `<div class="warn">このひな形は<b>完全版</b>で使えます。<a href="${esc(BUY_URL)}" target="_blank" rel="noopener">完全版（14種類・980円・note）を見る</a></div>`;
     $("#out").hidden = true;
     return;
   }
@@ -433,7 +456,7 @@ $("#edition").textContent = EDITION==="full" ? "完全版" : "無料お試し版
 if(EDITION!=="full"){
   const n = T.filter(t=>!t.locked).length, all = T.length;
   $("#promo").innerHTML = `<div class="card" style="border-color:var(--acc)"><b>無料お試し版</b>:${all}種類のうち${n}種類が使えます。🔒の付いたひな形(制度のご案内・求人など)は<b>完全版</b>で使えます。完全版は1つのファイルで、パソコンに保存して開くだけで使えます(インターネットにつながっていなくても使えます)。` +
-    (BUY_URL ? ` <a href="${esc(BUY_URL)}" target="_blank" rel="noopener">完全版のご案内</a>` : " 販売ページは準備中です。") + `</div>`;
+    ` <a href="${esc(BUY_URL)}" target="_blank" rel="noopener">完全版（14種類・980円・note）を見る</a>` + `</div>`;
 }
 drawList();
 let h = ""; try{ h = decodeURIComponent(location.hash.slice(1)); }catch(e){}
