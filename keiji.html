@@ -455,7 +455,7 @@ $("#copy").onclick = async () => {
 $("#edition").textContent = EDITION==="full" ? "完全版" : "無料お試し版";
 if(EDITION!=="full"){
   const n = T.filter(t=>!t.locked).length, all = T.length;
-  $("#promo").innerHTML = `<div class="card" style="border-color:var(--acc)"><b>無料お試し版</b>:${all}種類のうち${n}種類が使えます。🔒の付いたひな形(制度のご案内・求人など)は<b>完全版</b>で使えます。完全版は1つのファイルで、パソコンに保存して開くだけで使えます(インターネットにつながっていなくても使えます)。` +
+  $("#promo").innerHTML = `<div class="card" style="border-color:var(--acc)"><b>無料お試し版</b>:${all}種類のうち${n}種類が使えます。🔒の付いたひな形(制度のご案内・求人など)は<b>完全版</b>で使えます。完全版はパソコン用です(WindowsのEdgeとChromeで確認。スマホには向きません)。noteで買うとzipが届くので、展開して中のファイルを開きます。インターネットにつながっていなくても使えます。` +
     ` <a href="${esc(BUY_URL)}" target="_blank" rel="noopener">完全版（14種類・980円・note）を見る</a>` + `</div>`;
 }
 drawList();
