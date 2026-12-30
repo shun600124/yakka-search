@@ -14,15 +14,15 @@
 <meta property="og:image" content="https://shun600124.github.io/yakka-search/ogp/reibun.png">
 <meta name="twitter:card" content="summary_large_image">
 <style>
-:root{
+:root{color-scheme:light;
   --bg:#f3f6f4;--card:#ffffff;--ink:#17221c;--sub:#5a6a61;--line:#dbe3de;
   --acc:#2f7d5b;--acc-ink:#ffffff;--acc-soft:#e5f2eb;--warn:#8a5a00;--warn-soft:#fff3db;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
   --bg:#111814;--card:#1a231e;--ink:#e5ece8;--sub:#9db0a5;--line:#2b3830;
   --acc:#5fc08f;--acc-ink:#0d1a13;--acc-soft:#1b3227;--warn:#f0b85a;--warn-soft:#34290f;
 }}
-:root[data-theme="dark"]{
+:root[data-theme="dark"]{color-scheme:dark;
   --bg:#111814;--card:#1a231e;--ink:#e5ece8;--sub:#9db0a5;--line:#2b3830;
   --acc:#5fc08f;--acc-ink:#0d1a13;--acc-soft:#1b3227;--warn:#f0b85a;--warn-soft:#34290f;
 }
@@ -341,6 +341,7 @@ const check=v=>{const m=[];
   if(v.e&&v.o&&v.o<=v.e)m.push("再開の日が、休みの最終日と同じか、それより前になっています。");
   if(v.ps&&v.pe&&v.pe<v.ps)m.push("時間を変える最終日が、初日より前になっています。");
   if(v.p1&&v.p2&&v.p2<=v.p1)m.push("閉める時刻が、開ける時刻と同じか、それより前になっています。");
+  if(v.ot&&v.p2&&v.p2<=v.ot)m.push("閉める時刻が、再開の日に開ける時刻と同じか、それより前になっています。「年始の初日だけ短く営業する」の文を使う前に直してください。");
   return m};
 const render=()=>{const v=values(),m=check(v),box=$("#msg");box.textContent="";
   if(m.length){const w=document.createElement("div");w.className="warn";w.textContent=m.join(" ");box.append(w)}
