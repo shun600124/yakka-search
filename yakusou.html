@@ -1,0 +1,1858 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>薬草めぐり｜写真の植物標本帳</title>
+<style>
+:root{color-scheme:light dark;--bg:#f5f3e9;--paper:#fffef8;--ink:#203f32;--muted:#53685c;--line:#c9cebd;--green:#205741;--tint:#e2ebdc;--red:#922f21;--pink:#ffebe0;--gold:#bc812a}
+@media(prefers-color-scheme:dark){:root{--bg:#16241f;--paper:#202f29;--ink:#edf2e5;--muted:#c0cebf;--line:#506456;--green:#27634c;--tint:#304739;--red:#ffbba5;--pink:#492920;--gold:#e0af57}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 system-ui,sans-serif;overflow-wrap:anywhere}
+header,main,nav,#notice{max-width:640px;margin:auto}
+header,nav,.row,button,.line{display:flex;align-items:center;gap:10px}
+header{padding:18px 20px;border-bottom:1px solid var(--line);font:bold 22px serif;letter-spacing:.1em}
+header span{margin-left:auto;font:16px system-ui;letter-spacing:0;color:var(--muted)}
+svg{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+header svg{width:32px;height:32px}
+main{padding:20px 16px calc(110px + env(safe-area-inset-bottom))}
+h1,h2,h3,p{margin:0}h1,h2,h3,.name{font-family:"Yu Mincho",serif;line-height:1.45;letter-spacing:.04em}
+h1{font-size:26px}h2{font-size:21px;margin-top:12px}h3,.name{font-size:19px;font-weight:bold}
+.stack{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+button,input,select{font:inherit;color:inherit;border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:46px;background:var(--paper);width:100%;min-width:0}
+button{justify-content:center;font-weight:600;cursor:pointer;white-space:normal;line-height:1.5}
+button:active{opacity:.74}button:disabled{opacity:.55;cursor:default}
+.primary{background:var(--green);color:white;border:none;min-height:56px;font-size:18px}
+.capture{min-height:76px;font-size:21px;letter-spacing:.06em}.capture svg{width:31px;height:31px}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--paper);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));gap:0;z-index:3}
+nav button{flex-direction:column;gap:2px;border:0;padding:6px 0;font-size:16px;color:var(--muted);flex:1}
+nav button:nth-child(3){flex:1.35}
+[aria-current],.panel,.me{background:var(--tint);color:var(--ink)}
+.panel,.box,.warn,.sheet{border-radius:12px;padding:16px}
+.box,.sheet{background:var(--paper);border:1px solid var(--line)}
+.warn,.danger{color:var(--red);background:var(--pink);font-weight:bold}
+.warn{border-left:4px solid currentColor;padding:12px}
+.muted,em{color:var(--muted)}.center{text-align:center}
+.line{justify-content:space-between}.row>*:first-child,.line>*{min-width:0}
+.hero{position:relative;isolation:isolate;overflow:hidden;padding:23px;background:#e4ead6;color:#204534;border:1px solid #c8d0b7;border-radius:14px}
+.hero b{font:56px Georgia,serif}.hero strong{font:26px Georgia,serif}
+.hero{padding:18px 42% 18px 18px}
+.hero h3 span{display:block;font:17px/1.5 system-ui,sans-serif;letter-spacing:0}
+.art{height:100%;width:41%;position:absolute;right:0;bottom:0;z-index:-1;stroke:none}
+.track{height:7px;background:#c2ccb5;border-radius:9px;overflow:hidden;margin-top:14px}.track div{background:#316947;height:100%}
+.lineitem{justify-content:space-between;text-align:left;padding:16px}.lineitem span{display:block}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.grid .sheet{padding:9px;gap:8px;justify-content:flex-start}
+.grid .sheet img,.grid .empty{height:120px}
+.grid .label{width:100%;padding:9px;flex:1;align-content:start;gap:4px}
+.grid .name{font-size:18px;letter-spacing:0}
+.poison{justify-self:start;padding:1px 8px;border-radius:6px;border:1px solid}
+summary{cursor:pointer;font-weight:bold;padding:10px 0}
+details[open] summary{margin-bottom:10px}
+.sheet{display:flex;flex-direction:column;align-items:end;justify-content:space-between;text-align:left;box-shadow:0 3px 5px #1323150c;border-radius:3px;font-weight:400;gap:12px}
+.empty{display:grid;place-items:center;width:100%;height:110px;border:1px dashed var(--line);color:var(--muted)}
+.label{width:86%;border:1px solid var(--muted);outline:1px solid var(--line);outline-offset:-5px;padding:11px;display:grid}
+img{display:block;width:100%;object-fit:contain;max-height:300px}.sheet img{height:210px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pair>*{min-width:0;padding:12px;border-radius:9px}
+a{display:block;color:inherit;padding:11px 0;min-height:46px}
+input[type=checkbox]{width:24px;flex:none;accent-color:var(--green)}
+label input,label select{margin-top:5px}input::-ms-reveal{display:none}
+.rank{display:grid;grid-template-columns:32px 1fr auto auto;align-items:center;padding:14px 9px;gap:8px;border-bottom:1px solid var(--line)}
+#notice:not(:empty){padding:12px;background:var(--pink);color:var(--red)}
+@media(prefers-reduced-motion:no-preference){.get{animation:stamp 1s ease-out}@keyframes stamp{0%{opacity:0;transform:scale(.85) rotate(-4deg)}35%{transform:scale(1.02)}60%,100%{opacity:1;transform:none}}}
+[hidden]{display:none!important}
+.switch{display:flex;padding:4px;background:var(--tint);border-radius:12px;gap:4px}
+.switch button{background:transparent;border:none;min-height:40px;padding:6px}
+.switch [aria-pressed=true]{background:var(--green);color:white}
+.pin{text-align:center;font:bold 40px/1.35 monospace;letter-spacing:.3em;text-indent:.3em}
+.summary{position:fixed;inset:0;z-index:4;margin:auto;max-width:640px;background:var(--paper);padding:calc(10px + env(safe-area-inset-top)) 14px calc(10px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;overflow:auto}
+.summary button{width:auto}
+.summary .panel{padding:8px 12px;line-height:1.4}
+.summary strong{font: bold 32px Georgia,serif;white-space:nowrap}
+.album{flex:1;min-height:100px;display:grid;gap:6px;grid-template-columns:repeat(3,minmax(0,1fr));align-content:start;container-type:size}
+.album figure{margin:0;text-align:center;line-height:1.25}
+.album img{margin:auto;width:100%;aspect-ratio:1;height:auto;border-radius:8px;object-fit:cover;max-height:none}
+/* 4段の写真と各2行の植物名、段間の余白を確保する */
+.album:has(figure:nth-child(10)) img{width:min(100%,max(60px,calc(25cqh - 2.5em - 5px)))}
+@media(orientation:landscape){.album{grid-template-columns:repeat(6,minmax(0,1fr))}.summary{gap:4px}.summary .panel{display:flex;align-items:center;justify-content:space-between;gap:8px}}
+</style>
+<header><svg viewBox="0 0 32 32"><path d="M5 29Q8 17 24 6M12 19Q6 6 28 3Q28 24 12 19ZM7 25Q0 21 3 14Q10 16 7 25ZM8 25Q17 20 23 24Q15 32 8 25Z"/></svg>薬草めぐり<span>植物標本帳</span></header>
+<div id="notice" role="alert"></div>
+<main class="stack" tabindex="-1"></main>
+<nav aria-label="メニュー" hidden></nav>
+<input hidden type="file" accept="image/*" capture="environment" id="camera">
+<template id="flower">
+<svg class="art" viewBox="0 0 180 210" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+<defs>
+<g id="leaf">
+<path fill="currentColor" d="M0 0C-24-38-66-4-40 36Q-31 51 0 85Q12 65 34 43C72 1 26-38 0 0Z"/>
+<path stroke="#c1d399" fill="none" d="M0 0V77M0 6Q-23 5-37 19M0 6Q23 5 37 19M0 14L-26 38M0 14L26 38M0 33L-15 53M0 33L15 53"/>
+</g>
+<path id="bract" fill="#fffef8" stroke="#bac49b" d="M0 4C-24-8-24-38 0-56C24-37 24-8 0 4Z"/>
+</defs>
+<path fill="none" stroke="#6a7642" stroke-width="5" d="M88 216Q108 140 86 70M95 172L61 126M96 143L131 111"/>
+<use href="#leaf" color="#668b53" transform="translate(132 111) rotate(-23) scale(.84)"/>
+<use href="#leaf" color="#38694b" transform="translate(61 126) rotate(26)"/>
+<g transform="translate(86 70) rotate(-12)">
+<use href="#bract"/><use href="#bract" transform="rotate(90)"/>
+<use href="#bract" transform="rotate(180)"/><use href="#bract" transform="rotate(270)"/>
+<g transform="rotate(30)">
+<rect x="-7" y="-40" width="14" height="44" rx="7" fill="#a4b742" stroke="#829332"/>
+<path stroke="#f1e67b" stroke-width="4" stroke-dasharray="1 7" d="M-4-34V1M1-37V0M6-32V0"/>
+</g></g>
+</svg></template>
+<script>
+window.HERBS = [
+ {
+  "id": "dokudami",
+  "name": "ドクダミ",
+  "sci": "Houttuynia cordata",
+  "sciNames": [
+   "Houttuynia cordata"
+  ],
+  "genusMatch": "",
+  "family": "ドクダミ科",
+  "kind": "herb",
+  "rarity": 1,
+  "months": [
+   5,
+   6
+  ],
+  "place": "庭や山野",
+  "look": "先のとがったハート形の葉が互い違いにつく。白い花びらに見える４枚の中央に、淡い黄色の小花が穂になって集まる。",
+  "crude": "十薬",
+  "story": "花の時期の地上部は「十薬」と呼ばれ、漢方の五物解毒湯に使われてきた。",
+  "lookalikes": [
+   {
+    "name": "ツルドクダミ",
+    "toxic": false,
+    "own": "地上の茎はまっすぐ立ち上がる。",
+    "other": "茎はつるになって伸びる。"
+   }
+  ],
+  "caution": "採らずに写真で観察し、口に入れないでください。",
+  "sources": [
+   {
+    "title": "ドクダミ | 熊本大学薬学部薬用植物園 薬草データベース",
+    "url": "https://www.pharm.kumamoto-u.ac.jp/yakusodb/detail/003405.php"
+   },
+   {
+    "title": "ツルドクダミ | 熊本大学薬学部薬用植物園 薬草データベース",
+    "url": "https://www.pharm.kumamoto-u.ac.jp/yakusodb/detail/003401.php"
+   },
+   {
+    "title": "国立医薬品食品衛生研究所「食品安全情報・ツルドクダミと肝障害」",
+    "url": "https://www.nihs.go.jp/dsi/food-info/foodinfonews/2006/foodinfo200610.pdf#page=26"
+   }
+  ]
+ },
+ {
+  "id": "yomogi",
+  "name": "ヨモギ",
+  "sci": "Artemisia indica var. maximowiczii",
+  "sciNames": [
+   "Artemisia indica",
+   "Artemisia princeps"
+  ],
+  "genusMatch": "",
+  "family": "キク科",
+  "kind": "herb",
+  "rarity": 1,
+  "months": [
+   9,
+   10
+  ],
+  "place": "山野の草むら",
+  "look": "羽のように深く切れ込む葉が互い違いにつく。秋には茎の上部に薄茶色の小さな花が数多く集まる。",
+  "crude": "艾葉",
+  "story": "葉の裏に生える細かな毛は、お灸に使うもぐさの原料に使われてきた。",
+  "lookalikes": [
+   {
+    "name": "トリカブト",
+    "toxic": true,
+    "own": "若葉の裏に白い綿毛がある。",
+    "other": "若葉の裏に白い綿毛はない。"
+   }
+  ],
+  "caution": "採らずに写真で観察し、口に入れないでください。",
+  "sources": [
+   {
+    "title": "ヨモギ | 熊本大学薬学部薬用植物園 薬草データベース",
+    "url": "https://www.pharm.kumamoto-u.ac.jp/yakusodb/detail/003442.php"
+   },
+   {
+    "title": "城西大学「野山の花 ― 身近な山野草の食効・薬効 ―」（ヨモギとトリカブト）",
+    "url": "https://libir.josai.ac.jp/il/user_contents/02/G0000284repository/pdf/JOS-05470277-62%2810%29-756.pdf#page=5"
+   },
+   {
+    "title": "北海道「毒草ハンドブック」前編（ニリンソウ・トリカブト・ヨモギ）",
+    "url": "https://www.pref.hokkaido.lg.jp/fs/1/3/1/2/4/3/8/0/_/%E6%AF%92%E8%8D%89%E3%83%8F%E3%83%B3%E3%83%89%E3%83%96%E3%83%83%E3%82%AF2025%28%E5%89%8D%E7%B7%A8%29.pdf#page=8"
+   }
+  ]
+ },
+ {
+  "id": "oobako",
+  "name": "オオバコ",
+  "sci": "Plantago asiatica",
+  "sciNames": [
+   "Plantago asiatica"
+  ],
+  "genusMatch": "",
+  "family": "オオバコ科",
+  "kind": "herb",
+  "rarity": 1,
+  "months": [
+   4,
+   5
+  ],
+  "place": "各地の草地",
+  "look": "地面から広がる卵形の葉には、縦に何本もの筋が走る。葉の間から長い茎が伸び、白い小花が穂状に並ぶ。",
+  "crude": "車前子・車前草",
+  "story": "種子は「車前子」、草全体は「車前草」と呼ばれ、種子は漢方の牛車腎気丸に使われてきた。",
+  "lookalikes": [
+   {
+    "name": "ヘラオオバコ",
+    "toxic": false,
+    "own": "根元から広がる葉は幅の広い卵形。",
+    "other": "根元から伸びる葉は細長いへら形。"
+   }
+  ],
+  "caution": "採らずに写真で観察し、口に入れないでください。",
+  "sources": [
+   {
+    "title": "オオバコ | 熊本大学薬学部薬用植物園 薬草データベース",
+    "url": "https://www.pharm.kumamoto-u.ac.jp/yakusodb/detail/003343.php"
+   },
+   {
+    "title": "相模原市立博物館「踏まれても踏まれても」",
+    "url": "https://www.sagami-portal.com/city/scmblog/archives/22635"
+   },
+   {
+    "title": "福岡県「ヘラオオバコ」",
+    "url": "https://biodiversity.pref.fukuoka.lg.jp/invasives/detail/82ba8d30-f56c-4e1d-894b-060a30508d55"
+   }
+  ]
+ },
+ {
+  "id": "gennoshoko",
+  "name": "ゲンノショウコ",
+  "sci": "Geranium thunbergii",
+  "sciNames": [
+   "Geranium thunbergii"
+  ],
+  "genusMatch": "",
+  "family": "フウロソウ科",
+  "kind": "herb",
+  "rarity": 2,
+  "months": [
+   7,
+   8,
+   9,
+   10
+  ],
+  "place": "日当たりのよい草地や道端",
+  "look": "葉は手のひらのように３～５つに裂ける。枝先に白や紅紫色の花が２輪ずつつき、花びらは５枚。",
+  "crude": "現証拠・老鸛草",
+  "story": "種を飛ばした後、５枚の果皮が巻き上がる。その姿が神輿の屋根に似ていることから、別名はミコシグサ。",
+  "lookalikes": [
+   {
+    "name": "キツネノボタン",
+    "toxic": true,
+    "own": "１枚の葉が手のひらのように３～５つに深く裂ける。",
+    "other": "１本の葉柄の先で３枚の小葉に分かれる。"
+   }
+  ],
+  "caution": "若葉が有毒なキツネノボタンに似ています。花のない時期は見分けにくいので、葉だけで判断せず、採らないでください。",
+  "sources": [
+   {
+    "title": "ゲンノショウコ | 熊本大学薬学部薬用植物園 薬草データベース",
+    "url": "https://www.pharm.kumamoto-u.ac.jp/yakusodb/detail/003488.php"
+   },
+   {
+    "title": "ゲンノショウコ | 学校法人 東邦大学 薬学部付属薬用植物園",
+    "url": "https://www.lab.toho-u.ac.jp/phar/yakusou/gennnosyouko.html"
+   },
+   {
+    "title": "東京都「有毒植物による食中毒及び有症苦情事例」（キツネノボタンの葉）",
+    "url": "https://www.hokeniryo1.metro.tokyo.lg.jp/shokuhin/foods_archives/publications/summary/pdf/summary_h05/summary_h05-03.pdf#page=5"
+   }
+  ]
+ },
+ {
+  "id": "kakidoshi",
+  "name": "カキドオシ",
+  "sci": "Glechoma hederacea subsp. grandis",
+  "sciNames": [
+   "Glechoma hederacea",
+   "Glechoma grandis"
+  ],
+  "genusMatch": "",
+  "family": "シソ科",
+  "kind": "herb",
+  "rarity": 2,
+  "months": [
+   3,
+   4,
+   5
+  ],
+  "place": "道端や草地、やぶの周辺",
+  "look": "縁に丸いぎざぎざのある葉が２枚ずつ向かい合う。葉の付け根に紅紫色の唇のような花が２～３輪つく。",
+  "crude": "連銭草",
+  "story": "花の後に茎が地面をはって伸び、垣根の向こうへ通り抜けることから「垣通し」と呼ばれる。",
+  "lookalikes": [
+   {
+    "name": "ツボクサ",
+    "toxic": false,
+    "own": "茎の節に葉が２枚ずつ向かい合ってつく。",
+    "other": "地面をはう茎の節に葉が数枚ずつまとまってつく。"
+   }
+  ],
+  "caution": "採らずに写真で観察し、口に入れないでください。",
+  "sources": [
+   {
+    "title": "カキドオシ | 熊本大学薬学部薬用植物園 薬草データベース",
+    "url": "https://www.pharm.kumamoto-u.ac.jp/yakusodb/detail/003476.php"
+   },
+   {
+    "title": "カキドオシ(青葉山26)",
+    "url": "https://web.tohoku.ac.jp/garden/aobayama/26-kakidousi.html"
+   },
+   {
+    "title": "平塚市博物館「湘南の種子植物・ツボクサ」",
+    "url": "https://www.hirahaku.jp/hakubutsukan_archive/seibutsu/00000033/887.html"
+   }
+  ]
+ },
+ {
+  "id": "sugina",
+  "name": "スギナ",
+  "sci": "Equisetum arvense",
+  "sciNames": [
+   "Equisetum arvense"
+  ],
+  "genusMatch": "",
+  "family": "トクサ科",
+  "kind": "herb",
+  "rarity": 1,
+  "months": [
+   3,
+   4
+  ],
+  "place": "街中の道端や野原",
+  "look": "春のツクシは薄茶色の茎の先が筆の形。緑のスギナは茎の節ごとに細い枝が輪になって広がる。",
+  "crude": "問荊",
+  "story": "ツクシはスギナが胞子をつくるための茎。地面から筆先がのぞくような姿から「土筆」と書く。",
+  "lookalikes": [
+   {
+    "name": "イヌスギナ",
+    "toxic": true,
+    "own": "胞子をつける穂は、緑の枝とは別に出るツクシの先につく。",
+    "other": "胞子をつける穂は、緑の枝がある茎の先につく。"
+   }
+  ],
+  "caution": "採らずに写真で観察し、口に入れないでください。",
+  "sources": [
+   {
+    "title": "スギナ | 熊本大学薬学部薬用植物園 薬草データベース",
+    "url": "https://www.pharm.kumamoto-u.ac.jp/yakusodb/detail/007224.php"
+   },
+   {
+    "title": "国立科学博物館「スギナ」",
+    "url": "https://www.kahaku.go.jp/research/db/botany/wild_p100/spring/36_sugina.html"
+   },
+   {
+    "title": "農研機構「雑草の関連情報・スギナ」",
+    "url": "https://www.naro.go.jp/laboratory/tarc/weed/oybeanweeds/025494.html"
+   }
+  ]
+ },
+ {
+  "id": "tsuyukusa",
+  "name": "ツユクサ",
+  "sci": "Commelina communis",
+  "sciNames": [
+   "Commelina communis"
+  ],
+  "genusMatch": "",
+  "family": "ツユクサ科",
+  "kind": "herb",
+  "rarity": 1,
+  "months": [
+   6,
+   7,
+   8,
+   9
+  ],
+  "place": "畑の周りや草地、水辺",
+  "look": "早朝に開く花は、青紫色の大きな花びらが左右に２枚並び、その下に小さな白い花びらが１枚ある。",
+  "crude": "鴨跖草",
+  "story": "花の色素は、紙や衣類を染めるのに使われてきた。万葉の時代には「月草」とも書かれたという。",
+  "lookalikes": [
+   {
+    "name": "マルバツユクサ",
+    "toxic": false,
+    "own": "上に青い花びらが２枚並び、花は比較的大きい。",
+    "other": "上に青い花びらが２枚並ぶが、花は二回りほど小さい。"
+   }
+  ],
+  "caution": "採らずに写真で観察し、口に入れないでください。",
+  "sources": [
+   {
+    "title": "ツユクサ - 植物公園 - 水戸市ホームページ",
+    "url": "https://www.city.mito.lg.jp/site/mito-botanical-park/1607.html"
+   },
+   {
+    "title": "中部大学「ツユクサ（露草、月草）」",
+    "url": "https://www.chubu.ac.jp/research/wp-content/uploads/sites/16/2025/09/21-Commelina-communis.pdf#page=1"
+   },
+   {
+    "title": "岡山理科大学「マルバツユクサ」",
+    "url": "https://www1.ous.ac.jp/garden/hada/plantsdic/angiospermae/monocotyledoneae/commelinaceae/marubatsuyukusa/marubatsuyukusa.htm"
+   }
+  ]
+ },
+ {
+  "id": "yukinoshita",
+  "name": "ユキノシタ",
+  "sci": "Saxifraga stolonifera",
+  "sciNames": [
+   "Saxifraga stolonifera"
+  ],
+  "genusMatch": "",
+  "family": "ユキノシタ科",
+  "kind": "herb",
+  "rarity": 2,
+  "months": [
+   4,
+   5
+  ],
+  "place": "湿った地面や岩の上",
+  "look": "根元に丸みのある葉が広がり、糸のような細い枝が地面をはう。長く伸びた茎に、花びらが５枚ある白い花が多数つく。",
+  "crude": "虎耳草",
+  "story": "葉は「虎耳草」と呼ばれ、昔から耳だれなどに使われてきた。ミミダレグサという別名もある。",
+  "lookalikes": [
+   {
+    "name": "ハルユキノシタ",
+    "toxic": false,
+    "own": "上側の３枚の花びらの付け根に濃い赤色の斑点がある。",
+    "other": "上側の３枚の花びらの付け根に黄色の斑点がある。"
+   }
+  ],
+  "caution": "採らずに写真で観察し、口に入れないでください。",
+  "sources": [
+   {
+    "title": "ユキノシタ | 熊本大学薬学部薬用植物園 薬草データベース",
+    "url": "https://www.pharm.kumamoto-u.ac.jp/yakusodb/detail/007412.php"
+   },
+   {
+    "title": "ユキノシタ | 学校法人 東邦大学 薬学部付属薬用植物園",
+    "url": "https://www.lab.toho-u.ac.jp/phar/yakusou/yukinoshita.html"
+   },
+   {
+    "title": "千曲市「維管束植物」（ハルユキノシタ）",
+    "url": "https://www.city.chikuma.lg.jp/material/files/group/15/3-1-2.pdf#page=8"
+   }
+  ]
+ },
+ {
+  "id": "kuzu",
+  "name": "クズ",
+  "sci": "Pueraria lobata",
+  "sciNames": [
+   "Pueraria lobata",
+   "Pueraria montana",
+   "Pueraria hirsuta"
+  ],
+  "genusMatch": "",
+  "family": "マメ科",
+  "kind": "herb",
+  "rarity": 1,
+  "months": [
+   8,
+   9
+  ],
+  "place": "日当たりのよい土手や山野",
+  "look": "長いつるを伸ばし、大きな葉が３枚ひと組でつく。先端の１枚はひし形に近く、紅紫色の花が房状に集まる。",
+  "crude": "葛根・葛花",
+  "story": "根は「葛根」と呼ばれ、漢方の葛根湯に使われてきた。花にも「葛花」という生薬名がある。",
+  "lookalikes": [
+   {
+    "name": "フジ",
+    "toxic": true,
+    "own": "１枚の葉は、大きな小葉３枚からなる。",
+    "other": "１枚の葉は、軸の左右と先に多数の小葉が並ぶ。"
+   }
+  ],
+  "caution": "採らずに写真で観察し、口に入れないでください。",
+  "sources": [
+   {
+    "title": "クズ | 熊本大学薬学部薬用植物園 薬草データベース",
+    "url": "https://www.pharm.kumamoto-u.ac.jp/yakusodb/detail/003366.php"
+   },
+   {
+    "title": "北海道大学「クズ」",
+    "url": "https://hosho.ees.hokudai.ac.jp/tsuyu/top/plt/pea/pueraria/lob.html"
+   },
+   {
+    "title": "奈良県「吉野本葛・奈良の葛」",
+    "url": "https://www.pref.nara.lg.jp/site/documents/75/houkokusyo.pdf#page=21"
+   }
+  ]
+ },
+ {
+  "id": "suikazura",
+  "name": "スイカズラ",
+  "sci": "Lonicera japonica",
+  "sciNames": [
+   "Lonicera japonica"
+  ],
+  "genusMatch": "",
+  "family": "スイカズラ科",
+  "kind": "herb",
+  "rarity": 2,
+  "months": [
+   4,
+   5,
+   6
+  ],
+  "place": "山地や丘陵地",
+  "look": "つるに葉が２枚ずつ向かい合ってつく。葉の付け根に２輪並んで咲く花は、白から黄色へと変わる。",
+  "crude": "忍冬・金銀花",
+  "story": "咲き始めの白い花と、咲き進んだ黄色い花を銀と金に見立て、金銀花と呼ぶ。",
+  "lookalikes": [
+   {
+    "name": "ヒョウタンボク",
+    "toxic": true,
+    "own": "茎はつるになり、ほかの木などに巻きついて伸びる。",
+    "other": "茎は木の幹として立ち上がり、つるにならず枝分かれする。"
+   }
+  ],
+  "caution": "採らずに写真で観察し、口に入れないでください。",
+  "sources": [
+   {
+    "title": "スイカズラ | 熊本大学薬学部薬用植物園 薬草データベース",
+    "url": "https://www.pharm.kumamoto-u.ac.jp/yakusodb/detail/003393.php"
+   },
+   {
+    "title": "スイカズラ | 植物図鑑｜薬用植物園 | 神戸薬科大学",
+    "url": "https://www.kobepharma-u.ac.jp/botanical-gardens/gallery/spring/post-54.html"
+   },
+   {
+    "title": "熊本大学薬学部薬用植物園「キンギンボク（ヒョウタンボク）」",
+    "url": "https://www.pharm.kumamoto-u.ac.jp/yakusodb/detail/004627.php"
+   }
+  ]
+ },
+ {
+  "id": "itadori",
+  "name": "イタドリ",
+  "sci": "Reynoutria japonica",
+  "sciNames": [
+   "Reynoutria japonica",
+   "Fallopia japonica",
+   "Polygonum cuspidatum"
+  ],
+  "genusMatch": "",
+  "family": "タデ科",
+  "kind": "herb",
+  "rarity": 1,
+  "months": [
+   6,
+   7,
+   8
+  ],
+  "place": "日当たりのよい土手や道端",
+  "look": "茎には赤紫色の斑点が散らばり、先のとがった卵形の葉が互い違いにつく。葉の付け根から白や淡い緑の小花が房状に出る。",
+  "crude": "虎杖根",
+  "story": "イタドリという名は「痛み取り」が変化したものだという説がある。",
+  "lookalikes": [
+   {
+    "name": "オオイタドリ",
+    "toxic": false,
+    "own": "葉は付け根が最も広く、先の方で急に細くなる。",
+    "other": "葉は付け根がハート形にくぼみ、先に向かって徐々に細くなる。"
+   }
+  ],
+  "caution": "採らずに写真で観察し、口に入れないでください。",
+  "sources": [
+   {
+    "title": "イタドリ | 学校法人 東邦大学 薬学部付属薬用植物園",
+    "url": "https://www.lab.toho-u.ac.jp/phar/yakusou/itadori.html"
+   },
+   {
+    "title": "北海道大学「イタドリ」",
+    "url": "https://hosho.ees.hokudai.ac.jp/tsuyu/top/plt/buckwheat/polygonum/cus.html"
+   },
+   {
+    "title": "北海道開発局「オオイタドリ」",
+    "url": "https://www.hkd.mlit.go.jp/ob/tisui/kds/pamphlet/ikimono/pdf/ctll1r0000004ufdoitadori.pdf#page=1"
+   }
+  ]
+ },
+ {
+  "id": "utsubogusa",
+  "name": "ウツボグサ",
+  "sci": "Prunella vulgaris subsp. asiatica",
+  "sciNames": [
+   "Prunella vulgaris",
+   "Prunella asiatica"
+  ],
+  "genusMatch": "",
+  "family": "シソ科",
+  "kind": "herb",
+  "rarity": 2,
+  "months": [
+   5,
+   6,
+   7
+  ],
+  "place": "日当たりのよい草地",
+  "look": "高さは２０～３０センチほど。卵形の葉が向かい合い、茎の先の短い穂には紫色の唇のような花がぎっしり並ぶ。",
+  "crude": "夏枯草",
+  "story": "花の穂が、武士が矢を入れて持ち歩いた筒「靫（うつぼ）」に似ていることが名前の由来。",
+  "lookalikes": [
+   {
+    "name": "ミヤマウツボグサ",
+    "toxic": false,
+    "own": "茎の根元から地面をはう枝が伸びる。",
+    "other": "茎の根元から地面をはう枝は出ない。"
+   }
+  ],
+  "caution": "採らずに写真で観察し、口に入れないでください。",
+  "sources": [
+   {
+    "title": "ウツボグサ | 熊本大学薬学部薬用植物園 薬草データベース",
+    "url": "https://www.pharm.kumamoto-u.ac.jp/yakusodb/detail/003463.php"
+   },
+   {
+    "title": "北海道大学「ウツボグサ」",
+    "url": "https://hosho.ees.hokudai.ac.jp/tsuyu/top/plt/mint/prunella/vul.html"
+   },
+   {
+    "title": "青森県レッドデータブック「ミヤマウツボグサ」",
+    "url": "https://www.pref.aomori.lg.jp/soshiki/kankyo/shizen/files/RDB02_ikansoku.pdf#page=80"
+   }
+  ]
+ },
+ {
+  "id": "torikabuto",
+  "name": "トリカブト",
+  "sci": "Aconitum japonicum",
+  "sciNames": [
+   "Aconitum japonicum",
+   "Aconitum carmichaeli"
+  ],
+  "genusMatch": "Aconitum",
+  "family": "キンポウゲ科",
+  "kind": "poison",
+  "rarity": 3,
+  "months": [
+   9,
+   10
+  ],
+  "place": "山の木陰や沢沿い、高地の草原",
+  "look": "秋にかぶと形の花が咲き、多くは紫色。ヤマトリカブトでは葉が３～５つに裂け、縁に粗いぎざぎざがある。",
+  "crude": "附子・烏頭",
+  "story": "花の形が、舞楽でかぶる鳳凰の頭をかたどった冠「鳥兜」に似ていることから名がついた。",
+  "lookalikes": [
+   {
+    "name": "ニリンソウ",
+    "toxic": false,
+    "own": "春の芽出しの頃は、白い花やつぼみはつかない。",
+    "other": "早春に白いつぼみや花がつく。"
+   },
+   {
+    "name": "ヨモギ",
+    "toxic": false,
+    "own": "若葉の裏に白い綿毛はない。",
+    "other": "若葉の裏に白い綿毛がある。"
+   }
+  ],
+  "caution": "全草が猛毒で死亡例もあります。ニリンソウと混生し、花のない時期は見分けにくいです。触れず、採らず、食べないでください。",
+  "sources": [
+   {
+    "title": "自然毒のリスクプロファイル：高等植物：トリカブト｜厚生労働省",
+    "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000082112.html"
+   },
+   {
+    "title": "城西大学「野山の花 ― 身近な山野草の食効・薬効 ―」（ヨモギとトリカブト）",
+    "url": "https://libir.josai.ac.jp/il/user_contents/02/G0000284repository/pdf/JOS-05470277-62%2810%29-756.pdf#page=5"
+   },
+   {
+    "title": "北海道「毒草ハンドブック」前編（ニリンソウ・トリカブト・ヨモギ）",
+    "url": "https://www.pref.hokkaido.lg.jp/fs/1/3/1/2/4/3/8/0/_/%E6%AF%92%E8%8D%89%E3%83%8F%E3%83%B3%E3%83%89%E3%83%96%E3%83%83%E3%82%AF2025%28%E5%89%8D%E7%B7%A8%29.pdf#page=8"
+   }
+  ]
+ },
+ {
+  "id": "higanbana",
+  "name": "ヒガンバナ",
+  "sci": "Lycoris radiata",
+  "sciNames": [
+   "Lycoris radiata"
+  ],
+  "genusMatch": "",
+  "family": "ヒガンバナ科",
+  "kind": "poison",
+  "rarity": 1,
+  "months": [
+   9,
+   10
+  ],
+  "place": "道端や山野",
+  "look": "葉のない茎の先に、赤い花が輪のように並ぶ。細長い花びらは外側へ反り返り、花の後に細長い葉が束になって出る。",
+  "crude": "石蒜",
+  "story": "昔は球根から作ったのりが、虫を防ぐ目的でびょうぶやふすまの下張りに使われてきた。",
+  "lookalikes": [
+   {
+    "name": "キツネノカミソリ",
+    "toxic": true,
+    "own": "秋の彼岸ごろに鮮やかな赤い花が咲く。",
+    "other": "夏に黄みを帯びたオレンジ色の花が咲く。"
+   }
+  ],
+  "caution": "全草に強い毒があります。花も葉も球根も、触れず、採らず、口に入れないでください。",
+  "sources": [
+   {
+    "title": "ヒガンバナ | 熊本大学薬学部薬用植物園 薬草データベース",
+    "url": "https://www.pharm.kumamoto-u.ac.jp/yakusodb/detail/003655.php"
+   },
+   {
+    "title": "城西大学薬学部「野山の花・ヒガンバナ」",
+    "url": "https://libir.josai.ac.jp/il/user_contents/02/G0000284repository/pdf/JOS-05470277-57%289%29-52.pdf#page=1"
+   },
+   {
+    "title": "東邦大学薬学部付属薬用植物園「キツネノカミソリ」",
+    "url": "https://www.lab.toho-u.ac.jp/phar/yakusou/kitsunenokamisori.html"
+   }
+  ]
+ },
+ {
+  "id": "suisen",
+  "name": "スイセン",
+  "sci": "Narcissus tazetta var. chinensis",
+  "sciNames": [
+   "Narcissus tazetta",
+   "Narcissus pseudonarcissus"
+  ],
+  "genusMatch": "Narcissus",
+  "family": "ヒガンバナ科",
+  "kind": "poison",
+  "rarity": 1,
+  "months": [
+   12,
+   1,
+   2,
+   3,
+   4
+  ],
+  "place": "庭や花壇、暖かい地域の海岸",
+  "look": "帯のような葉が根元から伸びる。ニホンズイセンは白い花の中央に黄色い杯形の部分があり、ラッパスイセンではここが長い。",
+  "crude": "水仙根・水仙花",
+  "story": "ニホンズイセンは観賞用に栽培され、球根は「水仙根」、花は「水仙花」として薬用に使われてきた。",
+  "lookalikes": [
+   {
+    "name": "ニラ",
+    "toxic": false,
+    "own": "葉の幅が比較的広く、株元も太い。",
+    "other": "葉の幅が比較的狭く、株元も細い。"
+   }
+  ],
+  "caution": "全草が有毒です。葉はニラ、球根はタマネギに似ています。触れず、採らず、口に入れないでください。",
+  "sources": [
+   {
+    "title": "自然毒のリスクプロファイル：高等植物：スイセン類｜厚生労働省",
+    "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000075843.html"
+   },
+   {
+    "title": "スイセン | 熊本大学薬学部薬用植物園 薬草データベース",
+    "url": "https://www.pharm.kumamoto-u.ac.jp/yakusodb/detail/003505.php"
+   },
+   {
+    "title": "東京都薬用植物園「ニラとスイセン」",
+    "url": "https://www.tmiph.metro.tokyo.lg.jp/lb_iyaku/plant/yudoku-top/suisen/"
+   }
+  ]
+ },
+ {
+  "id": "akebi",
+  "name": "アケビ",
+  "sci": "Akebia quinata",
+  "sciNames": [
+   "Akebia quinata"
+  ],
+  "genusMatch": "",
+  "family": "アケビ科",
+  "kind": "herb",
+  "rarity": 2,
+  "months": [
+   3,
+   4
+  ],
+  "place": "山野の木々の間",
+  "look": "長い葉柄の先に、縁が滑らかな小葉が５枚、手のひらのように広がる。淡い紅紫色の花が房になって垂れる。",
+  "crude": "木通・預知子",
+  "story": "丈夫で長いつるは、かごを編む材料に使われてきた。",
+  "lookalikes": [
+   {
+    "name": "ミツバアケビ",
+    "toxic": false,
+    "own": "小葉は５枚で、縁にぎざぎざがない。",
+    "other": "小葉は３枚で、縁に粗いぎざぎざがある。"
+   }
+  ],
+  "caution": "つるを引っ張らず、葉の形を写真に残そう。",
+  "sources": [
+   {
+    "title": "アケビ | 熊本大学薬学部薬用植物園 薬草データベース",
+    "url": "https://www.pharm.kumamoto-u.ac.jp/yakusodb/detail/003325.php"
+   }
+  ]
+ },
+ {
+  "id": "nanten",
+  "name": "ナンテン",
+  "sci": "Nandina domestica",
+  "sciNames": [
+   "Nandina domestica"
+  ],
+  "genusMatch": "",
+  "family": "メギ科",
+  "kind": "herb",
+  "rarity": 1,
+  "months": [
+   5,
+   6
+  ],
+  "place": "庭園や暖かい地域の山林",
+  "look": "枝先に葉が集まり、先のとがった小葉が向かい合う。白い花が円すい形の房を作り、後に赤い実がつく。",
+  "crude": "南天実・南天竹葉",
+  "story": "赤い実が長く枝に残ることから、門松の飾りや厄よけに使われてきた。",
+  "lookalikes": [
+   {
+    "name": "ヒイラギナンテン",
+    "toxic": false,
+    "own": "枝先に白い花が房状に集まる。",
+    "other": "枝先に黄色い花が房状に集まる。"
+   }
+  ],
+  "caution": "赤い実は摘まず、口に入れない。花のない時期は見分けにくい。",
+  "sources": [
+   {
+    "title": "ナンテン | 熊本大学薬学部薬用植物園 薬草データベース",
+    "url": "https://www.pharm.kumamoto-u.ac.jp/yakusodb/detail/003528.php"
+   },
+   {
+    "title": "近畿大学薬用植物園「四季のしおり 52枚目・ヒイラギナンテン」",
+    "url": "https://www.phar.kindai.ac.jp/yakusouen/shiori/shiori_52.html"
+   },
+   {
+    "title": "熊本大学薬学部薬用植物園「ヒイラギナンテン」",
+    "url": "https://www.pharm.kumamoto-u.ac.jp/yakusodb/detail/003654.php"
+   }
+  ]
+ },
+ {
+  "id": "kuchinashi",
+  "name": "クチナシ",
+  "sci": "Gardenia jasminoides",
+  "sciNames": [
+   "Gardenia jasminoides",
+   "Gardenia augusta",
+   "Gardenia florida",
+   "Gardenia radicans"
+  ],
+  "genusMatch": "",
+  "family": "アカネ科",
+  "kind": "herb",
+  "rarity": 1,
+  "months": [
+   5,
+   6,
+   7
+  ],
+  "place": "庭木として植えられた場所",
+  "look": "つやのある細長い葉が向かい合い、葉の付け根に直径６〜７センチほどの白い花が１輪ずつ咲く。",
+  "crude": "山梔子",
+  "story": "実が熟しても口を開かないことから「口無し」と呼ばれたという説がある。",
+  "lookalikes": [
+   {
+    "name": "クチナシグサ",
+    "toxic": false,
+    "own": "実は長さ約２センチ。葉は長さ５〜１１センチ。",
+    "other": "実は長さ約７ミリ。葉は長さ２〜３センチ。"
+   }
+  ],
+  "caution": "花も実も枝につけたまま観察しよう。",
+  "sources": [
+   {
+    "title": "クチナシ | 熊本大学薬学部薬用植物園 薬草データベース",
+    "url": "https://www.pharm.kumamoto-u.ac.jp/yakusodb/detail/003367.php"
+   },
+   {
+    "title": "フロリダ大学「クチナシの学名と別名」",
+    "url": "https://assessment.ifas.ufl.edu/assessments/gardenia-angusta/"
+   },
+   {
+    "title": "三重県「クチナシグサ」",
+    "url": "https://www.pref.mie.lg.jp/common/content/001247284.pdf#page=55"
+   }
+  ]
+ },
+ {
+  "id": "kuko",
+  "name": "クコ",
+  "sci": "Lycium chinense",
+  "sciNames": [
+   "Lycium chinense"
+  ],
+  "genusMatch": "",
+  "family": "ナス科",
+  "kind": "herb",
+  "rarity": 2,
+  "months": [
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "place": "低地の土手や溝のふち",
+  "look": "枝の節に細長い楕円形の葉が集まる。葉の付け根には短いとげがあり、淡い紫色か白色の小さな花が咲く。",
+  "crude": "枸杞子・地骨皮・枸杞葉",
+  "story": "実は杞菊地黄丸、根の皮は清心蓮子飲など、部位ごとに異なる漢方薬に使われてきた。",
+  "lookalikes": [
+   {
+    "name": "ナガバクコ",
+    "toxic": false,
+    "own": "葉は楕円形で、ナガバクコより丸みがある。",
+    "other": "葉はクコより細長く、先がとがる。"
+   }
+  ],
+  "caution": "枝にとげがあるので、茂みに手を入れない。",
+  "sources": [
+   {
+    "title": "クコ | 熊本大学薬学部薬用植物園 薬草データベース",
+    "url": "https://www.pharm.kumamoto-u.ac.jp/yakusodb/detail/003364.php"
+   },
+   {
+    "title": "医薬基盤・健康・栄養研究所「薬用植物総合情報データベース・クコ」",
+    "url": "https://mpdb.nibn.go.jp/mpdb-bin/view_plant_data.cgi?id=76&lang=ja"
+   },
+   {
+    "title": "ミシガン大学「ナガバクコと似た植物の見分け方」",
+    "url": "https://climbers.lsa.umich.edu/lycium-barbarum/"
+   }
+  ]
+ },
+ {
+  "id": "nazuna",
+  "name": "ナズナ",
+  "sci": "Capsella bursa-pastoris",
+  "sciNames": [
+   "Capsella bursa-pastoris"
+  ],
+  "genusMatch": "",
+  "family": "アブラナ科",
+  "kind": "herb",
+  "rarity": 1,
+  "months": [
+   3,
+   4,
+   5,
+   6
+  ],
+  "place": "道ばたや田畑、庭先",
+  "look": "小さな白い花が十字形に咲く。平たい三角形の実が目印。",
+  "crude": "薺菜",
+  "story": "三角形の実が三味線のばちに似ていることから、ぺんぺん草の名がついたといわれる。",
+  "lookalikes": [
+   {
+    "name": "イヌナズナ",
+    "toxic": false,
+    "own": "花びらは白い。",
+    "other": "花びらは黄色い。"
+   }
+  ],
+  "caution": "実を取り外さず、形が分かる角度で撮ろう。花のない時期は見分けにくい。",
+  "sources": [
+   {
+    "title": "城西国際大学薬学部 薬草図鑑 Vol.165 春の七草「ナズナ」",
+    "url": "https://www.jiu.ac.jp/files/user/clics/about/pdf/rnwl-053.pdf#page=1"
+   },
+   {
+    "title": "笠間市「イヌナズナの花」",
+    "url": "https://www.city.kasama.lg.jp/kankyo/tenjin/syousai/dai180326C%20%281%29.htm"
+   },
+   {
+    "title": "飯島町誌「農耕地帯の植物」",
+    "url": "https://www.town.iijima.lg.jp/Introduction/?content=1438"
+   }
+  ]
+ },
+ {
+  "id": "hakobe",
+  "name": "ハコベ",
+  "sci": "Stellaria media",
+  "sciNames": [
+   "Stellaria media"
+  ],
+  "genusMatch": "",
+  "family": "ナデシコ科",
+  "kind": "herb",
+  "rarity": 1,
+  "months": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "place": "人里の野原や平地、山地",
+  "look": "花びらは５枚。１枚ずつ先が深く二つに分かれ、まるで１０枚あるように見える。",
+  "crude": "繁縷",
+  "story": "春の七草の一つ。小鳥などの餌にも使われてきた。",
+  "lookalikes": [
+   {
+    "name": "ルリハコベ",
+    "toxic": true,
+    "own": "茎は丸く、片側に毛が１列に並ぶ。",
+    "other": "茎は四角く、縦に４本の筋が盛り上がる。"
+   }
+  ],
+  "caution": "茎の毛や角は、摘まずに写真を拡大して観察しよう。",
+  "sources": [
+   {
+    "title": "テキサス大学オースティン校「ハコベ（Stellaria media）」",
+    "url": "https://w3.biosci.utexas.edu/prc/K12/pages/Stellaria%20media.html"
+   },
+   {
+    "title": "富山大学 民族薬物データベース「ハコベ」",
+    "url": "https://ethmed.toyama-wakan.net/Search/View/3936"
+   },
+   {
+    "title": "熊本大学薬学部薬用植物園「ルリハコベ」",
+    "url": "https://www.pharm.kumamoto-u.ac.jp/yakusodb/detail/004620.php"
+   }
+  ]
+ },
+ {
+  "id": "tanpopo",
+  "name": "タンポポ",
+  "sci": "Taraxacum officinale",
+  "sciNames": [
+   "Taraxacum officinale"
+  ],
+  "genusMatch": "Taraxacum",
+  "family": "キク科",
+  "kind": "herb",
+  "rarity": 1,
+  "months": [
+   3,
+   4
+  ],
+  "place": "道ばたや人家の近く",
+  "look": "地面に沿って放射状に広がる葉の間から花茎が伸びる。先に集まる小さな花は、種類によって黄色や白色。",
+  "crude": "蒲公英・蒲公英根",
+  "story": "シロバナタンポポの根は、焙煎してタンポポコーヒーの材料に使われてきた。",
+  "lookalikes": [
+   {
+    "name": "ブタナ",
+    "toxic": false,
+    "own": "花をつける茎は枝分かれしない。",
+    "other": "花をつける茎が途中で枝分かれすることが多い。"
+   }
+  ],
+  "caution": "花の色だけで種類を決めず、葉も一緒に写そう。花のない時期は見分けにくい。",
+  "sources": [
+   {
+    "title": "大阪教育大学 身近な草花植物「セイヨウタンポポ」",
+    "url": "https://www.osaka-kyoiku.ac.jp/~inui/zukan/species/t_offic.html?height=500&iframe=&width=970"
+   },
+   {
+    "title": "シロバナタンポポ | 熊本大学薬学部薬用植物園 薬草データベース",
+    "url": "https://www.pharm.kumamoto-u.ac.jp/yakusodb/detail/006802.php"
+   },
+   {
+    "title": "柏市「黄色のじゅうたん」",
+    "url": "https://wwwblog.city.kashiwa.lg.jp/teganuma/blog/no00052.html"
+   }
+  ]
+ },
+ {
+  "id": "seri",
+  "name": "セリ",
+  "sci": "Oenanthe javanica",
+  "sciNames": [
+   "Oenanthe javanica"
+  ],
+  "genusMatch": "",
+  "family": "セリ科",
+  "kind": "herb",
+  "rarity": 2,
+  "months": [
+   6,
+   7,
+   8
+  ],
+  "place": "水田や低地の湿った場所",
+  "look": "草丈は２０〜４０センチほど。縁にぎざぎざのある卵形の小葉が並び、小さな白い花が傘のように集まる。",
+  "crude": "水芹",
+  "story": "春の七草の一つ。干した茎や葉は、昔から入浴料に使われてきた。",
+  "lookalikes": [
+   {
+    "name": "ドクゼリ",
+    "toxic": true,
+    "own": "春先は葉の柄が短く、小葉は卵形。",
+    "other": "芽が出た頃から葉の柄が長く、小葉は細長い楕円形。"
+   }
+  ],
+  "caution": "猛毒のドクゼリが同じ場所に生える。花のない時期は見分けにくい。春の若葉は特に似る。採らずに撮影だけにしよう。",
+  "sources": [
+   {
+    "title": "セリ | 熊本大学薬学部薬用植物園 薬草データベース",
+    "url": "https://www.pharm.kumamoto-u.ac.jp/yakusodb/detail/003507.php"
+   },
+   {
+    "title": "自然毒のリスクプロファイル：高等植物：ドクゼリ｜厚生労働省",
+    "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000082096.html"
+   },
+   {
+    "title": "東京都健康安全研究センター「セリとドクゼリ」",
+    "url": "https://www.tmiph.metro.tokyo.lg.jp/lb_iyaku/plant/yudoku-top/seri/"
+   }
+  ]
+ },
+ {
+  "id": "mehajiki",
+  "name": "メハジキ",
+  "sci": "Leonurus japonicus",
+  "sciNames": [
+   "Leonurus japonicus"
+  ],
+  "genusMatch": "",
+  "family": "シソ科",
+  "kind": "herb",
+  "rarity": 2,
+  "months": [
+   7,
+   8,
+   9
+  ],
+  "place": "日当たりのよい野原や道ばた",
+  "look": "下の葉は深く分かれ、さらに細く裂ける。茎の上の方では、小さな葉の付け根に紅紫色の花が集まる。",
+  "crude": "益母草・茺蔚子",
+  "story": "「目弾き」の名は、かつて子どもが茎を使ってまぶたを押し開く遊びをしたことに由来する。",
+  "lookalikes": [
+   {
+    "name": "シロバナノホトケノザ",
+    "toxic": false,
+    "own": "葉の付け根に紅紫色の花が集まる。",
+    "other": "葉の付け根に白い花が集まる。"
+   }
+  ],
+  "caution": "がくの先がとげのようにとがる。目や顔に近づけない。花のない時期は見分けにくい。",
+  "sources": [
+   {
+    "title": "メハジキ | 熊本大学薬学部薬用植物園 薬草データベース",
+    "url": "https://www.pharm.kumamoto-u.ac.jp/yakusodb/detail/003437.php"
+   },
+   {
+    "title": "神奈川県立生命の星・地球博物館「神奈川自然誌資料・シロバナノホトケノザ」",
+    "url": "https://nh.kanagawa-museum.jp/assets/icp/pdf/nhr20_101_102katsuyama.pdf#page=1"
+   }
+  ]
+ },
+ {
+  "id": "amachazuru",
+  "name": "アマチャヅル",
+  "sci": "Gynostemma pentaphyllum",
+  "sciNames": [
+   "Gynostemma pentaphyllum"
+  ],
+  "genusMatch": "",
+  "family": "ウリ科",
+  "kind": "herb",
+  "rarity": 2,
+  "months": [
+   8,
+   9
+  ],
+  "place": "やぶや林の中の木陰",
+  "look": "細いつるが長く伸びる。先のとがった小葉が３〜７枚、手のひらのように広がり、黄緑色の小花が房になる。",
+  "crude": "",
+  "story": "葉はせき止めに使われてきた。薬用人参と共通の成分が見つかり、１９８０年ごろにブームになった。",
+  "lookalikes": [
+   {
+    "name": "ヤブガラシ",
+    "toxic": false,
+    "own": "巻きひげが葉の付け根から伸びる。",
+    "other": "巻きひげが茎をはさんで葉の反対側から伸びる。"
+   }
+  ],
+  "caution": "葉を口に入れず、小葉の数や花の色を観察しよう。",
+  "sources": [
+   {
+    "title": "アマチャヅル | 熊本大学薬学部薬用植物園 薬草データベース",
+    "url": "https://www.pharm.kumamoto-u.ac.jp/yakusodb/detail/004847.php"
+   },
+   {
+    "title": "八丈植物公園「アマチャヅル」",
+    "url": "https://www.tokyo-park.or.jp/park/hachijo/creature/detail/0039.html"
+   },
+   {
+    "title": "岡山理科大学「ヤブガラシの葉と巻きひげ」",
+    "url": "https://www1.ous.ac.jp/garden/hada/plantsdic/angiospermae/dicotyledoneae/choripetalae/vitaceae/yabugarasi/yabugarasi3.htm"
+   }
+  ]
+ },
+ {
+  "id": "yamanoimo",
+  "name": "ヤマノイモ",
+  "sci": "Dioscorea japonica",
+  "sciNames": [
+   "Dioscorea japonica"
+  ],
+  "genusMatch": "",
+  "family": "ヤマノイモ科",
+  "kind": "herb",
+  "rarity": 2,
+  "months": [
+   8
+  ],
+  "place": "日当たりのよい山野",
+  "look": "つるに細長いハート形の葉が向かい合ってつく。葉先は長くとがる。雄花の穂は上を向き、雌花の穂は垂れる。",
+  "crude": "山薬",
+  "story": "地中に長く伸びるいもは、山薬の名で八味地黄丸や六味地黄丸などの漢方薬に使われてきた。",
+  "lookalikes": [
+   {
+    "name": "ナガイモ",
+    "toxic": false,
+    "own": "葉は細長く、先が長くとがる。",
+    "other": "葉は丸みが強く、上部が横に張り出す。"
+   }
+  ],
+  "caution": "つるを引いたり地面を掘ったりせず、葉や花を観察しよう。",
+  "sources": [
+   {
+    "title": "ヤマノイモ | 熊本大学薬学部薬用植物園 薬草データベース",
+    "url": "https://www.pharm.kumamoto-u.ac.jp/yakusodb/detail/003440.php"
+   }
+  ]
+ },
+ {
+  "id": "kikarasuuri",
+  "name": "キカラスウリ",
+  "sci": "Trichosanthes kirilowii var. japonica",
+  "sciNames": [
+   "Trichosanthes kirilowii",
+   "Trichosanthes japonica"
+  ],
+  "genusMatch": "",
+  "family": "ウリ科",
+  "kind": "herb",
+  "rarity": 2,
+  "months": [
+   6,
+   7,
+   8,
+   9
+  ],
+  "place": "山すそや荒れ地、川のほとり",
+  "look": "巻きひげのあるつるに、五角形に近い葉が交互につく。葉は３〜５つに裂け、表面につやがある。実は黄色。",
+  "crude": "栝楼根・栝楼仁・栝楼実",
+  "story": "根に多く含まれるでんぷんは、天瓜粉の原料に使われてきた。",
+  "lookalikes": [
+   {
+    "name": "カラスウリ",
+    "toxic": false,
+    "own": "熟した実は黄色になる。",
+    "other": "熟した実は赤くなる。"
+   }
+  ],
+  "caution": "実は摘まず、つるや葉も一緒に観察しよう。",
+  "sources": [
+   {
+    "title": "キカラスウリ | 熊本大学薬学部薬用植物園 薬草データベース",
+    "url": "https://www.pharm.kumamoto-u.ac.jp/yakusodb/detail/003358.php"
+   },
+   {
+    "title": "北海道大学「キカラスウリ」",
+    "url": "https://hosho.ees.hokudai.ac.jp/tsuyu/top/plt/gourd/trichosanthes/kir.html"
+   },
+   {
+    "title": "近畿大学薬用植物園「四季のしおり 23枚目」",
+    "url": "https://www.phar.kindai.ac.jp/yakusouen/shiori/shiori_23.html"
+   }
+  ]
+ },
+ {
+  "id": "yoshuyamagobo",
+  "name": "ヨウシュヤマゴボウ",
+  "sci": "Phytolacca americana",
+  "sciNames": [
+   "Phytolacca americana"
+  ],
+  "genusMatch": "",
+  "family": "ヤマゴボウ科",
+  "kind": "poison",
+  "rarity": 1,
+  "months": [
+   9,
+   10,
+   11
+  ],
+  "place": "市街地の空き地や庭先",
+  "look": "高さ１〜２メートルほど。茎は赤みを帯び、長い柄の先から実の房が垂れ下がる。秋には実が黒く熟す。",
+  "crude": "",
+  "story": "実の色素はインクに使われてきた。原産地の北アメリカでは「インクベリー」とも呼ばれる。",
+  "lookalikes": [
+   {
+    "name": "ヤマゴボウ",
+    "toxic": true,
+    "own": "茎は赤みを帯び、実の房は垂れ下がる。",
+    "other": "茎は緑色で、実の房は上を向いたまま。"
+   }
+  ],
+  "caution": "実や根は有毒で、皮膚にも刺激がある。実をつぶしたり、口に入れたりしない。",
+  "sources": [
+   {
+    "title": "自然毒のリスクプロファイル：高等植物：ヨウシュヤマゴボウ｜厚生労働省",
+    "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000079871.html"
+   },
+   {
+    "title": "第４２回　森林研究所の散歩道（イイギリ、ヨウシュヤマゴボウ編） - 岡山県ホームページ（森林研究所）",
+    "url": "https://www.pref.okayama.jp/page/823994.html"
+   }
+  ]
+ },
+ {
+  "id": "dokuzeri",
+  "name": "ドクゼリ",
+  "sci": "Cicuta virosa",
+  "sciNames": [
+   "Cicuta virosa"
+  ],
+  "genusMatch": "",
+  "family": "セリ科",
+  "kind": "poison",
+  "rarity": 3,
+  "months": [
+   6,
+   7,
+   8
+  ],
+  "place": "湿地や小川の周り",
+  "look": "花の頃は高さ６０〜１００センチほど。細長い小葉の縁には深い切れ込みがあり、白から淡い桃色の小花が傘状に集まる。",
+  "crude": "",
+  "story": "セリに姿が似ていて毒があることから、ドクゼリと名づけられた。",
+  "lookalikes": [
+   {
+    "name": "セリ",
+    "toxic": false,
+    "own": "芽が出た頃から葉の柄が長く、小葉は細長い楕円形。",
+    "other": "春先は葉の柄が短く、小葉は卵形。"
+   }
+  ],
+  "caution": "全草に猛毒がある。セリと混じって生え、花のない時期は見分けにくい。見た目で安全と判断しない。",
+  "sources": [
+   {
+    "title": "自然毒のリスクプロファイル：高等植物：ドクゼリ｜厚生労働省",
+    "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000082096.html"
+   },
+   {
+    "title": "武庫川女子大学薬用植物園「ドクゼリ」",
+    "url": "https://www.mukogawa-u.info/botanic/database/ta/005/file_333.html"
+   },
+   {
+    "title": "東京都健康安全研究センター「セリとドクゼリ」",
+    "url": "https://www.tmiph.metro.tokyo.lg.jp/lb_iyaku/plant/yudoku-top/seri/"
+   }
+  ]
+ },
+ {
+  "id": "inusafuran",
+  "name": "イヌサフラン",
+  "sci": "Colchicum autumnale",
+  "sciNames": [
+   "Colchicum autumnale"
+  ],
+  "genusMatch": "",
+  "family": "イヌサフラン科",
+  "kind": "poison",
+  "rarity": 3,
+  "months": [
+   9,
+   10
+  ],
+  "place": "観賞用に植えられた庭や花壇",
+  "look": "春にはつやのある細長い葉が何枚か立ち上がる。夏に葉が枯れたあと、秋に薄紫から紅紫色の花が咲く。",
+  "crude": "コルヒクム子・コルヒクム根",
+  "story": "１８世紀以降のフランスでは、球茎が薬用酒の原料に使われてきた。",
+  "lookalikes": [
+   {
+    "name": "ギョウジャニンニク",
+    "toxic": false,
+    "own": "春は１つの芽から大きな葉が何枚も重なって出る。",
+    "other": "春は１つの芽から通常１〜２枚、まれに３枚の葉が出る。"
+   }
+  ],
+  "caution": "全草が有毒。春の葉をギョウジャニンニクと間違えた死亡例がある。葉の枚数だけで安全と判断しない。",
+  "sources": [
+   {
+    "title": "イヌサフラン | 熊本大学薬学部薬用植物園 薬草データベース",
+    "url": "https://www.pharm.kumamoto-u.ac.jp/yakusodb/detail/003458.php"
+   },
+   {
+    "title": "北海道「毒草ハンドブック」ギョウジャニンニク・イヌサフラン",
+    "url": "https://www.pref.hokkaido.lg.jp/fs/1/3/1/2/4/3/8/0/_/%E6%AF%92%E8%8D%89%E3%83%8F%E3%83%B3%E3%83%89%E3%83%96%E3%83%83%E3%82%AF2025%28%E5%89%8D%E7%B7%A8%29.pdf#page=6"
+   },
+   {
+    "title": "東京都「ギョウジャニンニクとイヌサフランの比較」",
+    "url": "https://www.hokeniryo1.metro.tokyo.lg.jp/shokuhin/pamphlet2/files/dokushoku29.pdf#page=16"
+   }
+  ]
+ }
+];
+</script>
+<script>
+// 行事を使わないときは、このファイルを空にします。
+window.EVENT = {
+  title: "薬草散策(見本)",
+  host: "見本薬剤師会",
+  date: "2027-04-18",
+  place: "見本自然公園",
+  // セリとイヌサフランは花期ではなく、春の葉を観察する対象です。
+  herbIds: [
+    "oobako", "kakidoshi", "sugina", "yukinoshita", "suikazura",
+    "akebi", "nazuna", "hakobe", "tanpopo", "seri", "suisen", "inusafuran"
+  ],
+  // 先頭のゼロも含めて、重ならない半角数字４桁を指定します。
+  codes: {
+    oobako: "0735", kakidoshi: "4816", sugina: "9263", yukinoshita: "3158",
+    suikazura: "6429", akebi: "8571", nazuna: "2064", hakobe: "5942",
+    tanpopo: "1387", seri: "7630", suisen: "4295", inusafuran: "5813"
+  },
+  comments: {
+    oobako: "", kakidoshi: "", sugina: "", yukinoshita: "", suikazura: "",
+    akebi: "", nazuna: "", hakobe: "", tanpopo: "", seri: "", suisen: "", inusafuran: ""
+  },
+  consult: {
+    text: "お薬や植物についてのご相談は、会場の薬剤師にお声がけください。",
+    url: ""
+  }
+};
+</script>
+<script>
+"use strict";
+const herbs=window.HERBS||[], total=herbs.length;
+const walk=window.EVENT;
+const targets=Array.isArray(walk?.herbIds)?herbs.filter(h=>walk.herbIds.includes(h.id)):[];
+const eventId=targets.length?JSON.stringify([walk.title,walk.host,walk.date,walk.place]):"";
+const verified="薬剤師が確認";
+let eventView=!!eventId;
+const useCode=()=>eventId&&(data.eventMode?.id!==eventId||data.eventMode.code);
+const confirmed=h=>records(h).filter(r=>r.eventId===eventId&&r.method===verified);
+const collected=h=>eventView?confirmed(h).length:records(h).length;
+function switchView(render){
+ if(!eventId)return;
+ const bar=block(main,"switch");
+ for(const [name,value] of [["行事",true],["全部",false]]){
+ const b=button(name,()=>{eventView=value;render()},"",bar);
+ b.setAttribute("aria-pressed",String(value===eventView));
+ }
+}
+const main=document.querySelector("main"),nav=document.querySelector("nav"),camera=document.querySelector("#camera");
+const storageKey="yakuso.album.v1", warning="この判定で、食べる・使うの判断をしないでください";
+let data={agreed:false,name:"わたし",key:"",ai:false,geo:false,records:[]},temporary=false;
+function fallback(){
+ temporary=true;
+ document.querySelector("#notice").textContent="端末に保存できません。変更はこのページを閉じるまで有効です。";
+}
+try{
+ const saved=JSON.parse(localStorage.getItem(storageKey));
+ if(saved&&Array.isArray(saved.records)) Object.assign(data,saved);
+ localStorage.setItem(storageKey,JSON.stringify(data));
+}catch{fallback()}
+function save(){
+ try{localStorage.setItem(storageKey,JSON.stringify(data));temporary=false;document.querySelector("#notice").textContent="";return true}
+ catch{fallback();return false}
+}
+function el(parent,tag,value,cls){
+ const n=document.createElement(tag);
+ if(value!=null)n.textContent=value;
+ if(cls)n.className=cls;
+ parent.append(n);return n;
+}
+const block=(p=main,c="stack")=>el(p,"div",null,c);
+const say=(s,c="",p=main)=>el(p,"p",s,c);
+const title=s=>el(main,"h2",s);
+function button(s,fn,c="",p=main){const b=el(p,"button",s,c);b.onclick=fn;return b}
+const paths=[
+"M3 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M15 15l6 6M7 12q0-6 6-5q0 6-6 5",
+"M12 6Q7 3 2 5v15q5-2 10 1q5-3 10-1V5q-5-2-10 1v15",
+"M3 20V10h6v10M9 20V4h6v16M15 20v-7h6v7M2 20h20",
+"M3 6h5m4 0h9M3 12h11m4 0h3M3 18h3m4 0h11M8 6a2 2 0 1 0 4 0a2 2 0 1 0-4 0M14 12a2 2 0 1 0 4 0a2 2 0 1 0-4 0M6 18a2 2 0 1 0 4 0a2 2 0 1 0-4 0",
+"M2 8q0-2 2-2h3l2-3h6l2 3h3q2 0 2 2v10q0 2-2 2H4q-2 0-2-2ZM8 13a4 4 0 1 0 8 0a4 4 0 1 0-8 0",
+"M9 5l7 7-7 7"];
+function icon(b,i){
+ const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+ svg.setAttribute("viewBox","0 0 24 24");svg.setAttribute("aria-hidden","true");
+ const p=document.createElementNS(svg.namespaceURI,"path");p.setAttribute("d",paths[i]);svg.append(p);b.prepend(svg);
+}
+let job=0,controller,countdown;
+function page(tab,name){
+ clearInterval(countdown);
+ job++;controller?.abort();controller=null;
+ main.replaceChildren();nav.hidden=!data.agreed;
+ [...nav.children].forEach((b,i)=>i===tab?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
+ if(name)el(main,"h1",name);
+ main.focus({preventScroll:true});window.scrollTo(0,0);
+}
+function hero(){
+ const panel=block(main,"hero");
+ panel.append(document.querySelector("#flower").content.cloneNode(true));return panel;
+}
+function welcome(){
+ page(-1);
+ const p=hero();el(p,"h1","散策の前に");say("３つの約束","",p);p.style.minHeight="165px";
+ const rules=block(main,"box stack");
+ ["撮るだけで、採らない・食べない","私有地や立入禁止の場所に入らない","判定は間違うことがある"].forEach((s,i)=>{
+ const row=block(rules,"row");el(row,"b","0"+(i+1),"muted");say(s,"",row);
+ });
+ button("確認して始める",()=>{data.agreed=true;save();home()},"primary");
+}
+function records(h){return data.records.filter(r=>r.id===h.id)}
+const percent=(n,size)=>size?Math.round(n/size*1000)/10:0;
+const hint=h=>[h.months.map(m=>m+"月").join("・"),h.place].filter(Boolean).join(" ／ ");
+function home(message){
+ page(0);
+ if(message)say(message,"warn");
+ if(eventId){
+ const info=block(main,"box");
+ el(info,"h1",walk.title);say("主催　"+walk.host,"muted",info);
+ say([walk.date,walk.place].join(" ｜ "),"",info);
+ switchView(home);
+ }
+ const pool=eventView?targets:herbs;
+ const count=pool.filter(collected).length,rate=percent(count,pool.length);
+ const p=hero(),heading=el(p,"h3","ゲット率");if(eventView)el(heading,"span",verified);
+ el(p,"b",rate);el(p,"strong"," %");
+ say(count+" / "+pool.length+" 種類","",p);block(block(p,"track"),"").style.width=rate+"%";
+ const b=button("植物を撮影する",shoot,"primary capture");icon(b,4);b.disabled=!total;
+ say(useCode()?"撮影後、薬剤師に聞いた4桁の合言葉を入力":data.ai?"Pl@ntNet に縮小写真を送って判定":"自分で選ぶ（自己申告）","center muted");
+ if(eventId){
+ button("今日の結果",today);
+ if(eventView&&!useCode())say("行事の集計には、設定で「合言葉」を選んでください。","panel");
+ }
+ const month=new Date().getMonth()+1;
+ title(eventView?"行事の対象":month+"月に見つけやすい植物");
+ const list=eventView?targets:herbs.filter(h=>h.months.includes(month));
+ if(!list.length)say(total?"今月の候補はありません。図鑑で他の季節も見てみましょう。":"図鑑データがありません。","box");
+ list.forEach(h=>{
+ const b=button("",()=>detail(h,()=>home()),"lineitem");
+ const t=el(b,"span");el(t,"span",h.name,"name");el(t,"span",h.place,"muted");
+ if(collected(h))el(b,"span","登録済み");
+ icon(el(b,"span"),5);
+ });
+ say("撮るだけで、採らない・食べない。","muted center");
+}
+function today(){
+ page(0);nav.hidden=true;
+ const now=new Date(),items=[];
+ for(const h of targets){
+ const r=confirmed(h).filter(r=>new Date(r.added).toDateString()===now.toDateString()).at(-1);
+ if(r)items.push({h,r});
+ }
+ const card=block(main,"summary"),top=block(card,"line");
+ el(top,"h1","今日の結果");button("戻る",()=>home(),"",top);
+ const info=block(card,"panel");
+ say(walk.title,"",info);
+ say(now.toLocaleDateString("ja-JP")+" ｜ "+data.name,"",info);
+ const stats=block(card,"line");
+ el(stats,"strong",percent(items.length,targets.length)+"%");
+ say("薬剤師が確認　"+items.length+" / "+targets.length+" 種類","",stats);
+ if(!items.length)return say("今日、合言葉で登録した写真がここに並びます。","muted",card);
+ const grid=block(card,"album");
+ for(const {h,r} of items){
+ const cell=el(grid,"figure");photo(cell,r.photo,h.name);el(cell,"figcaption",h.name);
+ }
+}
+function photo(p,src,alt){const img=el(p,"img");img.alt=alt;img.src=src}
+function sheet(p,h,open){
+ const r=records(h).at(-1);
+ const s=open?button("",open,"sheet",p):block(p,"sheet");
+ if(r)photo(s,r.photo,h.name+"の観察写真");else el(s,"span","未登録","empty");
+ const tag=el(s,"span",null,"label");
+ if(h.kind==="poison")el(tag,"span","毒草","danger poison");
+ el(tag,"span",h.name,"name");
+ if(r){
+ el(tag,"em",h.sci);el(tag,"span",h.family);el(tag,"span",new Date(r.time).toLocaleDateString("ja-JP"));el(tag,"span",r.method);
+ }else el(tag,"span",hint(h),"muted");
+}
+function book(){
+ page(1,"図鑑");
+ say("登録 "+herbs.filter(h=>records(h).length).length+" / "+total+" 種類","muted");
+ function group(name,list){
+ if(!list.length)return;
+ if(name)title(name);
+ const grid=block(main,"grid");list.forEach(h=>sheet(grid,h,()=>detail(h,book)));
+ }
+ if(eventId){
+ group("行事の対象",targets);
+ group("そのほか",herbs.filter(h=>!targets.includes(h)));
+ }else group("",herbs);
+}
+function compare(h,l){
+ const pair=block(main,"pair");
+ for(const [name,feature,toxic] of [[h.name,l.own,h.kind==="poison"],[l.name,l.other,l.toxic]]){
+ const side=block(pair,toxic?"danger":"panel");el(side,"b",(toxic?"有毒・":"")+name);say(feature,"",side);
+ }
+}
+function detail(h,back,message){
+ page(1,h.name);
+ if(message)say(message,"panel get");
+ say(warning,"warn");button("戻る",back);
+ const rows=records(h);
+ if(h.kind==="poison")say("毒草です。触れないでください。","warn");
+ const note=eventId&&walk.comments?.[h.id]?.trim();
+ if(note){title("薬剤師のひとこと");say(note,"panel")}
+ const consult=eventId&&walk.consult;
+ if(consult?.text?.trim()||/^https?:\/\//i.test(consult?.url)){
+ const info=block(main,"box");
+ if(consult.text?.trim())say(consult.text,"",info);
+ if(/^https?:\/\//i.test(consult.url)){
+ const a=el(info,"a","相談先を開く");a.href=consult.url;a.target="_blank";a.rel="noopener noreferrer";
+ }
+ }
+ sheet(main,h);
+ if(!rows.length){button("撮影する",shoot,"primary");return}
+ say(hint(h));title("見分けるポイント");say(h.look);
+ if(h.lookalikes.length){title("似た植物との比較");h.lookalikes.forEach(l=>compare(h,l))}
+ if(h.story){title("昔の使われ方・名前の由来");say(h.story)}
+ if(h.crude)say("生薬名　"+h.crude);
+ if(h.caution){title("注意");say(h.caution,"warn")}
+ if(h.sources.length){title("出典");for(const src of h.sources){
+ if(!/^https?:\/\//i.test(src.url))continue;
+ const a=el(main,"a",src.title||src.url);a.href=src.url;a.target="_blank";a.rel="noopener noreferrer";
+ }}
+ title("観察記録（"+rows.length+"回）");
+ rows.reverse().forEach(r=>{
+ const p=block(main,"box stack");photo(p,r.photo,h.name);say(new Date(r.time).toLocaleString("ja-JP")+" · "+r.method,"",p);
+ if(r.position)say("緯度・経度　"+r.position.join(" / "),"muted",p);
+ });
+}
+function season(d){
+ const m=d.getMonth()+1,i=Math.floor(m%12/3);
+ return (d.getFullYear()-(m<3?1:0))+"年の"+["冬（12〜2月）","春（3〜5月）","夏（6〜8月）","秋（9〜11月）"][i];
+}
+const points=h=>10*h.rarity*(h.kind==="poison"?2:1);
+function ranking(){
+ page(2,"ランキング");switchView(ranking);title(eventView?walk.title:season(new Date()));say("見本データ ｜ 自分以外の8人は架空の参加者です。","panel");
+ const now=season(new Date());
+ const pool=eventView?targets:herbs,size=pool.length;
+ const mine=eventView?targets.filter(collected):herbs.filter(h=>records(h).some(r=>season(new Date(r.added))===now));
+ function player(name,list,me=false){return {name,n:list.length,score:list.reduce((s,h)=>s+points(h),0),me}}
+ const users=["こずえ","すみれ","みどり","野の花","つばき","かえで","あおい","ひなた"].map((name,i)=>{
+ const list=pool.slice(i%size).concat(pool.slice(0,i%size));
+ return player(name,list.slice(0,Math.round(size*(8-i)/8)));
+ });
+ users.push(player(data.name,mine,true));users.sort((a,b)=>b.n-a.n||b.score-a.score);
+ const board=block(main,"box");let rank;
+ users.forEach((u,i)=>{
+ if(!i||users[i-1].n!==u.n||users[i-1].score!==u.score)rank=i+1;
+ const row=block(board,u.me?"rank me":"rank");[rank+"位",u.name+(u.me?"（自分）":""),percent(u.n,size)+"%",u.score+"点"].forEach(v=>el(row,"span",v));
+ });
+ say((eventView?"この行事で薬剤師が確認したのは ":"今季の登録は ")+mine.length+" / "+size+" 種類。登録率が同じときは点数順です。各種の加点は集計期間の初回のみ。レア度1・2・3は順に10・20・30点で、毒草は2倍です。","muted");
+}
+function settings(msg){
+ page(3,"設定");if(msg)say(msg,"panel");
+ const nick=el(el(main,"label","ニックネーム"),"input");nick.maxLength=24;nick.value=data.name;
+ const details=el(main,"details",null,"box");
+ el(details,"summary","くわしい設定");
+ const advanced=block(details);
+ const mode=el(el(advanced,"label","判定方法"),"select");
+ const key=el(el(advanced,"label","Pl@ntNet のAPIキー"),"input");key.type="password";key.autocomplete="off";key.placeholder=data.key?"設定済み（変更時のみ入力）":"未設定";
+ const clear=el(el(advanced,"label","保存したキーを消す","row"),"input");clear.type="checkbox";
+ el(mode,"option","自分で選ぶ（自己申告）");const ai=el(mode,"option","Pl@ntNet");
+ if(eventId)el(mode,"option","合言葉");
+ mode.selectedIndex=useCode()?2:data.ai?1:0;
+ function sync(){
+ key.disabled=clear.checked;ai.disabled=clear.checked||!(key.value.trim()||data.key);
+ if(ai.disabled&&mode.selectedIndex===1)mode.selectedIndex=0;
+ }
+ key.oninput=clear.onchange=sync;sync();
+ say("キーはこのブラウザに平文で保存します。Pl@ntNet を選ぶと撮影後に縮小写真を送信します。公式設定で「expose my API key」を有効にして「Authorized domains」に"+(location.protocol==="file:"?"利用する localhost のURL（ポートを含む）":location.origin)+" を追加してください。","muted",advanced);
+ const a=el(advanced,"a","Pl@ntNet の公式設定ガイド");a.href="https://my.plantnet.org/doc/getting-started/introduction";a.target="_blank";a.rel="noreferrer";
+ const geo=el(el(advanced,"label","位置を記録する（小数2桁）","row"),"input");geo.type="checkbox";geo.checked=data.geo;
+ button("設定を保存",()=>{
+ data.name=nick.value.trim()||"わたし";data.key=clear.checked?"":key.value.trim()||data.key;
+ if(eventId)data.eventMode={id:eventId,code:mode.selectedIndex===2};
+ if(!useCode()||!data.key)data.ai=!!data.key&&mode.selectedIndex===1;
+ data.geo=geo.checked;save();settings("設定を反映しました。");
+ },"primary");
+ button("観察記録を全削除",()=>{
+ if(!confirm("すべての写真・位置・観察記録を削除します。設定は残ります。よろしいですか？"))return;
+ data.records=[];settings(save()?"すべての観察記録を削除しました。":"この画面の記録を消しました。端末内の記録は削除できませんでした。");
+ },"danger");
+}
+function shoot(){camera.value="";camera.click()}
+function resize(img,max){
+ const scale=Math.min(1,max/Math.max(img.width,img.height));
+ const canvas=document.createElement("canvas");
+ canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));
+ const ctx=canvas.getContext("2d");ctx.fillStyle="white";ctx.fillRect(0,0,canvas.width,canvas.height);
+ ctx.drawImage(img,0,0,canvas.width,canvas.height);return canvas;
+}
+camera.onchange=async()=>{
+ const file=camera.files[0];if(!file||!data.agreed)return;
+ if(Date.now()-file.lastModified>300000)return home("その場で撮った写真だけ登録できます");
+ page(0,"写真を準備中…");const token=job;
+ const url=URL.createObjectURL(file);
+ try{
+ const img=new Image();img.src=url;await img.decode();
+ const large=resize(img,1280);
+ const jpeg=await new Promise(resolve=>large.toBlob(resolve,"image/jpeg",.88));
+ if(!jpeg)throw Error();
+ const shot={time:file.lastModified,photo:resize(large,480).toDataURL("image/jpeg",.8),method:data.ai?"Pl@ntNet":"自己申告"};
+ if(token!==job)return;
+ if(useCode())enterCode(shot);else if(data.ai)await identify(shot,jpeg);else choose(shot);
+ }catch{if(token===job)home("写真を読み込めませんでした。別の写真を撮ってください。")}
+ finally{URL.revokeObjectURL(url);camera.value=""}
+};
+function result(shot,name){
+ page(0,name);say(warning,"warn");photo(main,shot.photo,"撮影した写真");
+}
+// 待ち時間は撮り直しや再読み込みをまたいで引き継ぐ。
+const lockKey="yakuso.attempts."+eventId;
+let attempts={count:0,until:0};
+function readAttempts(){
+ try{attempts=JSON.parse(localStorage.getItem(lockKey))||attempts}catch{}
+ return Math.max(0,Math.ceil((attempts.until-Date.now())/1000));
+}
+function remember(count,until=0){
+ attempts={count,until};
+ try{localStorage.setItem(lockKey,JSON.stringify(attempts))}catch{}
+}
+function enterCode(shot){
+ page(0,"合言葉");
+ const form=el(main,"form",null,"stack");
+ const input=el(el(form,"label","現地の薬剤師に聞いた4桁の数字を入力"),"input",null,"pin");
+ input.inputMode="numeric";input.autocomplete="off";input.maxLength=4;
+ const status=say("","muted",form);status.setAttribute("role","status");
+ const submit=el(form,"button","図鑑に登録","primary");
+ function update(){
+ const left=readAttempts();
+ if(left)status.textContent="5回間違えました。あと"+left+"秒お待ちください。";
+ else if(input.disabled)status.textContent="もう一度入力できます。";
+ input.disabled=submit.disabled=left>0;
+ return left;
+ }
+ update();countdown=setInterval(update,1000);
+ form.onsubmit=e=>{
+ e.preventDefault();if(update())return;
+ const code=input.value.normalize("NFKC");
+ if(!/^\d{4}$/.test(code)){status.textContent="数字を4桁入力してください。";return}
+ const matches=targets.filter(h=>String(walk.codes?.[h.id])===code);
+ if(matches.length===1){
+ remember(0);shot.method=verified;shot.eventId=eventId;
+ register(shot,matches[0]);return;
+ }
+ const n=attempts.count+1;
+ input.value="";
+ if(n>=5){remember(0,Date.now()+30000);update()}
+ else{remember(n);status.textContent="合言葉が違います。登録していません。（"+n+"回目）";input.focus()}
+ };
+ photo(main,shot.photo,"撮影した写真");say(warning,"warn");button("撮り直す",shoot);
+}
+function choose(shot){
+ result(shot,"自分で選ぶ（自己申告）");
+ say("写真に近い植物を選んでください。判別できないときは登録を見送りましょう。");
+ herbs.forEach(h=>button(h.name+(h.kind==="poison"?"（毒草）":""),()=>review(shot,h),h.kind==="poison"?"danger":""));
+ button("撮り直す",shoot);
+}
+function matchSpecies(s){
+ const name=s.scientificNameWithoutAuthor.trim().split(/\s+/).slice(0,2).join(" ");
+ const genus=s.genus?.scientificNameWithoutAuthor||name.split(" ")[0];
+ return herbs.find(h=>h.sciNames.includes(name))||herbs.find(h=>h.genusMatch&&h.genusMatch===genus);
+}
+function problem(shot,message){
+ result(shot,"判定できませんでした");say(message,"warn");button("設定を確認",()=>settings());button("撮り直す",shoot);
+}
+async function identify(shot,jpeg){
+ if(!data.key)return problem(shot,"APIキーを設定してください。");
+ if(location.protocol==="file:")return problem(shot,"直接開いたページでは判定できません。許可した localhost などから開いてください。");
+ page(0,"Pl@ntNet で判定中…");button("中止",()=>home());
+ const token=job,abort=new AbortController();controller=abort;
+ const timer=setTimeout(()=>abort.abort(),25000);
+ const form=new FormData();form.append("images",jpeg,"plant.jpg");form.append("organs","auto");
+ try{
+ const response=await fetch("https://my-api.plantnet.org/v2/identify/all?lang=ja&api-key="+encodeURIComponent(data.key),{method:"POST",body:form,signal:abort.signal,referrerPolicy:"no-referrer",redirect:"error"});
+ if(token!==job)return;
+ const errors={401:"APIキーが正しくありません。",403:"APIキーまたは接続元の許可設定を確認してください。",404:"植物の候補が見つかりませんでした。",429:"判定の利用回数を超えました。時間をおいてお試しください。"};
+ if(!response.ok)return problem(shot,errors[response.status]||"判定サービスでエラーが発生しました。");
+ const json=await response.json();if(token!==job)return;
+ const list=json.results.slice(0,3).map(r=>({score:r.score,name:r.species.scientificNameWithoutAuthor,h:matchSpecies(r.species)}));
+ if(!list.length)return problem(shot,errors[404]);
+ if(list.some(r=>!Number.isFinite(r.score)||r.score<0||r.score>1))throw Error();
+ shot.list=list;showList(shot);
+ }catch{if(token===job)problem(shot,"通信に失敗しました。ネットワークと接続元の許可設定を確認してください。")}
+ finally{clearTimeout(timer)}
+}
+function showList(shot){
+ result(shot,"Pl@ntNet の判定候補");
+ const low=shot.list[0].score<.3;
+ shot.list.forEach(({score,name,h},i)=>{
+ const t=(i+1)+"位　"+(h?h.name+(h.kind==="poison"?"（毒草）":"")+" · ":"")+name+"　"+(Math.floor(score*1000)/10)+"%";
+ if(!low&&h)button(t,()=>review(shot,h),h.kind==="poison"?"danger":"");else say(t,"box");
+ });
+ if(low)say("1位が30%未満のため登録できません。","warn");
+ else if(!shot.list.some(r=>r.h))say("候補は図鑑にない植物です。","warn");
+ else say("図鑑にある候補から選んでください。");
+ button("撮り直す",shoot);
+}
+function backOptions(shot){
+ button("選び直す",()=>shot.list?showList(shot):choose(shot));button("撮り直す",shoot);
+}
+function review(shot,h,index=0){
+ result(shot,h.name+" · "+shot.method);
+ if(h.kind==="poison")say("毒草です。触れないでください。","warn");
+ const l=h.lookalikes.filter(x=>x.toxic)[index];
+ if(l){
+ title("写真に近いのはどちら？");say("有毒な植物に似ています。違いが見えないときは撮り直してください。");
+ const pair=block(main,"pair");
+ for(const own of Math.random()<.5?[true,false]:[false,true]){
+ button(own?l.own:l.other,()=>{
+ if(own)return review(shot,h,index+1);
+ result(shot,"登録を見送りました");say("選んだ特徴は有毒な「"+l.name+"」に近いものです。","warn");compare(h,l);backOptions(shot);
+ },"",pair);
+ }
+ }else{
+ say(h.look);if(h.caution)say(h.caution,"warn");
+ button(records(h).length?"観察記録を追加":"図鑑に登録",()=>register(shot,h),"primary");
+ }
+ backOptions(shot);
+}
+function position(){
+ return new Promise(resolve=>{
+ try{navigator.geolocation.getCurrentPosition(({coords})=>resolve([coords.latitude,coords.longitude].map(v=>Number(v.toFixed(2)))),()=>resolve(null),{timeout:8000})}
+ catch{resolve(null)}
+ });
+}
+async function register(shot,h){
+ page(0,"登録中…");const token=job;
+ const coords=data.geo?await position():null;if(token!==job)return;
+ const added=Date.now(),previous=records(h),first=!previous.length;
+ const scored=shot.eventId?!confirmed(h).length:!previous.some(r=>season(new Date(r.added))===season(new Date(added)));
+ data.records.push({id:h.id,time:shot.time,added,photo:shot.photo,method:shot.method,eventId:shot.eventId,position:coords});save();
+ detail(h,shot.eventId?()=>home():book,(shot.eventId?verified+" ｜ ":"")+(first?"初ゲット！":"観察記録を追加しました。")+(scored?" ＋"+points(h)+"点":"")+(data.geo&&!coords?" 位置は取得できませんでした。":""));
+}
+["さがす","図鑑","ランキング","設定"].forEach((s,i)=>icon(button(s,()=>[home,book,ranking,settings][i](),"",nav),i));
+if(data.agreed)home();else welcome();
+</script>
+</html>
