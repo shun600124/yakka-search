@@ -300,7 +300,7 @@ T.push({id:"denshi",cat:"制度のご案内",title:"電子処方箋の案内",de
 
 T.push({id:"otc",cat:"制度のご案内",title:"OTC類似薬の別途負担(2027年3月〜)",desc:"市販薬と成分が同じ一部の薬に、薬剤費の4分の1の別途負担",locked:true});
 
-T.push({id:"choki",cat:"制度のご案内",title:"先発医薬品の選定療養",desc:"後発品があるのに先発品を希望したときの「特別の料金」(価格差の2分の1)",locked:true});
+T.push({id:"choki",cat:"制度のご案内",title:"先発医薬品の選定療養",desc:"一部の先発品（長期収載品）を希望した場合の「特別の料金」(価格差の2分の1)",locked:true});
 
 T.push({id:"techo",cat:"お薬のご説明",title:"お薬手帳のおすすめ",desc:"お薬手帳を持ってきていただくお願い",locked:true});
 
@@ -456,7 +456,7 @@ $("#copy").onclick = async () => {
 $("#edition").textContent = EDITION==="full" ? "完全版" : "無料お試し版";
 if(EDITION!=="full"){
   const n = T.filter(t=>!t.locked).length, all = T.length;
-  $("#promo").innerHTML = `<div class="card" style="border-color:var(--acc)"><b>無料お試し版</b>:${all}種類のうち${n}種類が使えます。🔒の付いたひな形(制度のご案内・求人など)は<b>完全版</b>で使えます。HTML版と、文や文字の大きさを直せるWord版が入っています。完全版はパソコン用です(HTML版はWindowsのEdgeとChromeで確認。スマホには向きません)。noteで買うとzipが届くので、展開して中のファイルを開きます。インターネットにつながっていなくても使えます。` +
+  $("#promo").innerHTML = `<div class="card" style="border-color:var(--acc)"><b>無料お試し版</b>:${all}種類のうち${n}種類が使えます。🔒の付いたひな形(制度のご案内・求人など)は<b>完全版</b>で使えます。HTML版と、文や文字の大きさを直せるWord版が入っています。完全版はパソコン用です(HTML版はWindowsのEdgeとChromeで確認。スマホには向きません)。noteで購入後、ZIPファイルをダウンロードし、展開してから中のファイルを開きます。インターネットにつながっていなくても使えます。` +
     ` <a href="${esc(BUY_URL)}" target="_blank" rel="noopener">完全版（14種類・980円・note）を見る</a>` + `</div>`;
 }
 drawList();
