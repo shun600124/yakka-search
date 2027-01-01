@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>登録販売者試験 成分クイズ(第3章)</title>
+<meta name="description" content="薬剤師が企画した、成分の名前と作用を覚えるための無料の4択クイズです。登録もいりません。厚生労働省の手引き(令和8年4月一部改訂)に対応">
+<link rel="canonical" href="https://shun600124.github.io/yakka-search/touhan-quiz.html">
+<meta property="og:title" content="登録販売者試験 成分クイズ(第3章)">
+<meta property="og:description" content="薬剤師が企画した、成分の名前と作用を覚えるための無料の4択クイズです。登録もいりません。厚生労働省の手引き(令和8年4月一部改訂)に対応">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shun600124.github.io/yakka-search/touhan-quiz.html">
+<meta property="og:site_name" content="薬局DXサポート">
+<meta property="og:image" content="https://shun600124.github.io/yakka-search/ogp/touhan-quiz.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{
+  --bg:#f3f6f4;--card:#ffffff;--ink:#17221c;--sub:#5a6a61;--line:#dbe3de;
+  --acc:#2f7d5b;--acc-ink:#ffffff;--acc-soft:#e5f2eb;--warn:#8a5a00;--warn-soft:#fff3db;--lock:#8a949a;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#111814;--card:#1a231e;--ink:#e5ece8;--sub:#9db0a5;--line:#2b3830;
+  --acc:#5fc08f;--acc-ink:#0d1a13;--acc-soft:#1b3227;--warn:#f0b85a;--warn-soft:#34290f;--lock:#6f7b74;
+}}
+:root[data-theme="dark"]{
+  --bg:#111814;--card:#1a231e;--ink:#e5ece8;--sub:#9db0a5;--line:#2b3830;
+  --acc:#5fc08f;--acc-ink:#0d1a13;--acc-soft:#1b3227;--warn:#f0b85a;--warn-soft:#34290f;--lock:#6f7b74;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Hiragino Sans","Noto Sans JP","Yu Gothic UI",sans-serif;font-size:15px;line-height:1.6}
+a{color:var(--acc)}
+main{max-width:900px;margin:0 auto;padding:12px 16px 60px}
+h1{font-size:20px;margin:8px 0 2px}
+h2{font-size:16px;margin:0 0 8px}
+.muted{color:var(--sub);font-size:13px}
+input[type=text],input[type=date],input[type=tel],select,textarea{width:100%;font:inherit;font-size:16px;padding:8px 9px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.ck{display:flex;gap:8px;align-items:center;font-size:14px;padding:3px 0}
+.ck input{width:20px;height:20px;flex:none;accent-color:var(--acc)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+button.p,button.s{font:inherit;font-size:15px;border-radius:9px;padding:9px 16px;cursor:pointer}
+button.p{background:var(--acc);color:var(--acc-ink);border:1px solid var(--acc);font-weight:700}
+button.s{background:none;color:var(--acc);border:1px solid var(--acc)}
+.warn{background:var(--warn-soft);color:var(--warn);border-radius:8px;padding:8px 10px;font-size:13px;margin:8px 0}
+.memo{background:var(--acc-soft);border-radius:8px;padding:8px 10px;font-size:13px}
+.src{font-size:12.5px;color:var(--sub)}
+.src a{word-break:break-all}
+.theme{float:right;font-size:13px}
+.theme select{width:auto;font-size:13px;padding:3px 6px}
+footer{color:var(--sub);font-size:12px;border-top:1px solid var(--line);margin-top:24px;padding-top:12px}
+.related-tools{display:flex;flex-wrap:wrap;gap:6px 18px;margin:28px auto 16px;border-top:1px solid #809b974f;padding:18px 0;font-size:15px;line-height:1.6}
+.related-tools a{color:inherit;text-decoration:underline;text-underline-offset:3px;padding:6px 0}
+.related-tools strong{flex-basis:100%}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0}
+.tb{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 11px;cursor:pointer;color:var(--ink);font:inherit}
+main{overflow-wrap:anywhere}
+button,select,.ck{min-height:46px}
+.theme select{min-height:36px}
+@media(max-width:580px){.theme{float:none;text-align:right}}
+fieldset{border:0;margin:0 0 12px;padding:0;min-width:0}
+legend,.label{display:block;font-weight:600;margin-bottom:6px;padding:0}
+.numbers,#choices{display:grid;gap:8px}
+.numbers{grid-template-columns:repeat(3,minmax(0,1fr))}
+.numbers label{position:relative;text-align:center}
+.numbers input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.numbers span{display:block;text-align:center;font-weight:600}
+input:checked+span,.right{background:var(--acc-soft);border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+input:focus-visible+span,:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+h2:focus,#feedback:focus{outline:none}
+button:disabled{cursor:default;opacity:.55}
+#choices button{display:flex;align-items:center;gap:10px;min-width:0;min-height:50px;opacity:1}
+#choices b{flex:none;color:var(--acc)}
+.wrong{background:var(--warn-soft);border-color:var(--warn)}
+#feedback{font-size:15px;margin-top:12px}
+p{margin:6px 0}
+progress{width:100%;height:10px;accent-color:var(--acc);display:block;margin:8px 0 14px}
+#score{font-size:24px;color:var(--acc)}
+ul,ol{margin:0;padding-left:1.6em}
+li{margin:6px 0}
+#misses li{border-top:1px solid var(--line);padding:10px 0}
+#record{border-top:1px solid var(--line);padding-top:10px;margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#record button{font-size:13px}
+@media(max-width:500px){.btns button{width:100%}}
+</style>
+</head>
+<body>
+<main>
+  <div class="theme"><label>表示 <select id="theme"><option value="">端末に合わせる</option><option value="light">明るい</option><option value="dark">暗い</option></select></label></div>
+<h1>登録販売者試験 成分クイズ(第3章)</h1>
+<p class="muted">薬剤師が企画した、成分の名前と作用を覚えるための無料の4択クイズです。登録もいりません。</p>
+<div class="muted">厚生労働省の手引き(令和8年4月一部改訂)に対応</div>
+<noscript>クイズを使うにはJavaScriptを有効にしてください。</noscript>
+<section class="card" id="setup">
+<h2 tabindex="-1">出題設定</h2>
+<fieldset><legend>出題数</legend>
+<div class="numbers">
+<label><input type="radio" name="limit" value="10" checked><span class="tb">10問</span></label>
+<label><input type="radio" name="limit" value="25"><span class="tb">25問</span></label>
+<label><input type="radio" name="limit" value="all"><span class="tb">全部</span></label>
+</div></fieldset>
+<label class="label" for="area">分野</label>
+<select id="area"><option value="">すべて</option><optgroup label="分野別" id="areas"></optgroup></select>
+<label class="ck"><input type="checkbox" id="review">まちがえた問題だけ</label>
+<div class="muted" role="status" id="info"></div>
+<div class="btns"><button class="p" id="start">クイズを始める</button></div>
+<div id="record"><span class="muted" id="saved"></span><button class="s" id="clear">記録を消す</button></div>
+</section>
+<section class="card" id="quiz" hidden>
+<div class="muted" id="position"></div>
+<progress aria-label="回答済みの問題数" id="bar"></progress>
+<h2 tabindex="-1" id="question"></h2>
+<div id="choices"></div>
+<div id="feedback" tabindex="-1" hidden>
+<strong id="verdict"></strong>
+<p id="correct"></p>
+<p id="why"></p>
+<div id="page" class="muted"></div>
+</div>
+<div class="btns"><button class="p" id="next" hidden>次へ</button><button class="s" id="quit">最初に戻る</button></div>
+</section>
+<section class="card" id="result" hidden>
+<h2 tabindex="-1" id="score"></h2>
+<h2>分野ごとの正解数</h2><ul id="stats"></ul>
+<div class="btns"><button class="p" id="retry">まちがえた問題だけもう一度</button><button class="s" id="home">最初に戻る</button></div>
+<h2>まちがえた問題</h2><p id="perfect">全問正解です！</p><ol id="misses"></ol>
+</section>
+<p id="storage" role="status" class="muted"></p>
+<footer class="src">
+<p>出典:厚生労働省「試験問題の作成に関する手引き(令和8年4月一部改訂)」(<a href="https://www.mhlw.go.jp/content/001692424.pdf" target="_blank" rel="noopener noreferrer">https://www.mhlw.go.jp/content/001692424.pdf</a>)をもとに、問題文と解説を独自に作成・編集しました。厚生労働省が作成・監修したものではありません。</p>
+<p>学習用です。薬の使用や販売の判断には、最新の添付文書などを確認してください。</p>
+</footer>
+<aside class="card muted">このページは、薬剤師が企画して自分で運営しているツールの1つです。薬局のホームページやチェック表づくりも手伝っています。 <a href="about.html">業務改善の相談</a></aside>
+<nav class="related-tools noprint" aria-label="ほかの無料ツール">
+<strong>ほかの無料ツール</strong>
+<a href="./">薬価・出荷状況しらべ</a>
+<a href="calc.html">調剤料金の概算計算</a>
+<a href="kijun.html">施設基準・加算の要件チェック表</a>
+<a href="reibun.html">休業・営業時間のお知らせ 例文集</a>
+<a href="qa-chozai.html">調剤の疑義解釈検索</a>
+<a href="yakkyoku-suuji.html">数字で見る薬局業界</a>
+</nav>
+</main>
+<script id="qdata" type="application/json">[{"id":"A-01","area":"かぜ・熱・痛みの薬","type":"成分→作用","q":"かぜ薬にトラネキサム酸を配合する目的はどれか。","choices":["痰の切れを良くする","鼻粘膜や喉の炎症による腫れを和らげる","咳を抑える","気管支を拡張する"],"answer":1,"why":"トラネキサム酸は炎症を起こす物質が作られるのを抑え、腫れを和らげる。痰の切れを良くするのはグアイフェネシンなどの役割。","page":67},
+{"id":"A-02","area":"かぜ・熱・痛みの薬","type":"作用→成分","q":"かぜ薬の成分のうち、痰の切れを良くする目的で配合されるのはどれか。","choices":["ノスカピン","クロペラスチン塩酸塩","ジヒドロコデインリン酸塩","グアイフェネシン"],"answer":3,"why":"グアイフェネシンは気道の粘液分泌を促す去痰成分。ノスカピンなど残りの３つは、かぜ薬の鎮咳成分として挙げられている。","page":67},
+{"id":"A-03","area":"かぜ・熱・痛みの薬","type":"成分→作用","q":"アセトアミノフェンの解熱・鎮痛作用と、末梢での抗炎症作用の特徴はどれか。","choices":["主に中枢に作用し、末梢での抗炎症作用は期待できない","解熱・鎮痛作用は比較的強く、抗炎症作用は弱い","解熱・鎮痛に加え、抗炎症作用も示して消化管粘膜の防御機能を低下させる","鎮痛に加え、尿量を増やす作用が期待される"],"answer":0,"why":"アセトアミノフェンは主に中枢に働き、末梢の炎症を抑える作用は期待できない。解熱・鎮痛作用が比較的強く抗炎症作用が弱いのはイソプロピルアンチピリン。","page":75},
+{"id":"A-04","area":"かぜ・熱・痛みの薬","type":"注意・副作用","q":"全身性エリテマトーデスのある人がイブプロフェンを使用すると、特に生じやすいとされる副作用はどれか。","choices":["肝機能障害","腎障害","無菌性髄膜炎","皮膚粘膜眼症候群"],"answer":2,"why":"全身性エリテマトーデスや混合性結合組織病があると、無菌性髄膜炎に特に注意が必要。肝機能障害や腎障害もまれに起こるが、この条件で挙げられているのは無菌性髄膜炎。","page":75},
+{"id":"A-05","area":"眠気・乗物酔い・小児の薬","type":"注意・副作用","q":"抗ヒスタミン成分で、小児や若年者に眠気とは反対の反応が出ることがある。その例はどれか。","choices":["注意力の低下","神経過敏","寝ぼけ様症状","判断力の低下"],"answer":1,"why":"小児や若年者では神経が過敏になったり、中枢が興奮したりすることがある。注意力や判断力の低下は、睡眠改善薬で目覚めたあとにも起こり得る症状。","page":81},
+{"id":"A-06","area":"眠気・乗物酔い・小児の薬","type":"漢方・生薬","q":"眠気を促す薬に用いられる生薬で、サネブトナツメの種子を使うものはどれか。","choices":["サンソウニン","カノコソウ","チャボトケイソウ","ホップ"],"answer":0,"why":"サンソウニンの薬用部位はサネブトナツメの種子。カノコソウは根と根茎、チャボトケイソウは開花期の茎と葉、ホップは成熟した果穂を使う。","page":82},
+{"id":"A-07","area":"眠気・乗物酔い・小児の薬","type":"作用→成分","q":"眠気防止薬で、脳を軽く興奮させて一時的に眠気を抑える成分はどれか。","choices":["チアミン硝化物","ニコチン酸アミド","タウリン","カフェイン"],"answer":3,"why":"カフェインは脳の働きを一時的に高めて眠気を抑える。タウリンなど他の３成分は、眠気に伴うだるさを和らげるための補助成分。","page":85},
+{"id":"A-08","area":"眠気・乗物酔い・小児の薬","type":"成分→作用","q":"乗物酔い防止薬に配合されるジフェニドール塩酸塩の作用はどれか。","choices":["胃粘膜を局所的に麻酔する","消化管の緊張を低下させる","前庭神経の働きを調節する","脳を軽く興奮させる"],"answer":2,"why":"ジフェニドール塩酸塩は前庭神経を調節し、内耳への血流も改善する。脳を軽く興奮させるのはカフェインなどのキサンチン系成分。","page":87},
+{"id":"A-09","area":"眠気・乗物酔い・小児の薬","type":"作用→成分","q":"乗物酔い防止薬の抗ヒスタミン成分で、同じ種類の他の成分より作用の現れ方が遅く、長く続くものはどれか。","choices":["メクリジン塩酸塩","ジメンヒドリナート","プロメタジン塩酸塩","クロルフェニラミンマレイン酸塩"],"answer":0,"why":"作用が現れるまでに時間がかかり、持続時間も長いのはメクリジン塩酸塩。ジメンヒドリナートも専ら乗物酔い防止薬に使われる点は共通する。","page":87},
+{"id":"A-10","area":"眠気・乗物酔い・小児の薬","type":"漢方・生薬","q":"小児鎮静薬に用いる生薬のうち、材に黒い樹脂が沈着した部分を採取し、鎮静・健胃・強壮を期待するものはどれか。","choices":["レイヨウカク","カンゾウ","ゴオウ","ジンコウ"],"answer":3,"why":"ジンコウは特に辺材に黒い樹脂が沈着した部分を使う。カンゾウは小児の疳を適応症とする生薬製剤では主に健胃を期待して用い、基原は根とストロン。","page":90},
+{"id":"A-11","area":"せき・のどの薬","type":"成分→作用","q":"ジプロフィリンが気管支を広げる仕組みはどれか。","choices":["交感神経系を刺激する","自律神経を介さず気管支の平滑筋を直接緩める","気道粘膜から粘液の分泌を促す","痰の粘性タンパク質を低分子化する"],"answer":1,"why":"ジプロフィリンはキサンチン系成分で、気管支の平滑筋に直接働く。交感神経系を刺激するのはメチルエフェドリン塩酸塩などのアドレナリン作動成分。","page":94},
+{"id":"A-12","area":"せき・のどの薬","type":"漢方・生薬","q":"去痰作用を期待して配合される生薬のうち、ヤマザクラやカスミザクラの樹皮を使うものはどれか。","choices":["キョウニン","シャゼンソウ","オウヒ","ナンテンジツ"],"answer":2,"why":"オウヒはサクラの樹皮を使う。同じバラ科でもキョウニンはホンアンズなどの種子を使う。シャゼンソウはオオバコの花期の全草を用いる。","page":96},
+{"id":"A-13","area":"せき・のどの薬","type":"作用→成分","q":"口腔や咽頭に局所的に作用する口腔咽喉薬に、配合されることがある成分群はどれか。","choices":["殺菌消毒成分","鎮咳成分","気管支拡張成分","去痰成分"],"answer":0,"why":"口腔や咽頭の殺菌・消毒を目的とする口腔咽喉薬もある。鎮咳成分、気管支拡張成分、去痰成分が入っていれば鎮咳去痰薬に分類される。","page":99},
+{"id":"B-01","area":"せき・のどの薬","type":"成分→作用","q":"口腔咽喉薬にグリセリンを配合する目的はどれか。","choices":["喉に付着した細菌の増殖を抑える","喉の粘膜を刺激から守る","炎症を起こした粘膜の修復を促す","アレルゲンによる喉の不快感を鎮める"],"answer":1,"why":"グリセリンは喉の粘膜を刺激から守るために用いられる。炎症を起こした粘膜の修復を促す働きが期待されるのは水溶性アズレンである。","page":101},
+{"id":"B-02","area":"せき・のどの薬","type":"漢方・生薬","q":"植物の皮部の傷口から流れ出て固まった樹脂を基原とし、咽頭粘膜の収斂作用と抗菌作用が期待される生薬はどれか。","choices":["ラタニア","ウイキョウ","ハッカ","ミルラ"],"answer":3,"why":"ミルラはミルラノキなどの樹脂に由来する。ラタニアも咽頭粘膜をひきしめる目的で使われるが、基原は植物の根である。","page":102},
+{"id":"B-03","area":"胃腸の薬・駆虫薬","type":"漢方・生薬","q":"苦味による健胃作用が期待される生薬のうち、リンドウ科の植物の開花期の全草を用いるものはどれか。","choices":["センブリ","ゲンチアナ","リュウタン","ユウタン"],"answer":0,"why":"センブリは花が咲く時期の全草を用いる。同じリンドウ科のゲンチアナとリュウタンは、いずれも根と根茎を用いる。","page":106},
+{"id":"B-04","area":"胃腸の薬・駆虫薬","type":"作用→成分","q":"胃腸の働きに必要な栄養素を補うことで、胃の働きを高めると考えられている健胃成分はどれか。","choices":["カルニチン塩化物","ケイヒ","乾燥酵母","センブリ"],"answer":2,"why":"乾燥酵母は栄養素を補う目的で用いられる。カルニチン塩化物も味や香りによる刺激以外で働くが、胃液の分泌を促す作用などがあるとされる。","page":107},
+{"id":"B-05","area":"胃腸の薬・駆虫薬","type":"作用→成分","q":"細菌感染による下痢を鎮める目的で、腸内殺菌成分として用いられるのはどれか。","choices":["タンニン酸アルブミン","ベルベリン塩化物","ロペラミド塩酸塩","薬用炭"],"answer":1,"why":"ベルベリン塩化物は腸内で抗菌作用を示す。薬用炭は腸内の有害物質を吸着する成分で、ロペラミド塩酸塩は腸の運動を抑える。","page":113},
+{"id":"B-06","area":"胃腸の薬・駆虫薬","type":"成分→作用","q":"瀉下薬のジオクチルソジウムスルホサクシネート（ＤＳＳ）に期待される作用はどれか。","choices":["腸内容物に水分を浸透させやすくし、便を柔らかくする","麦芽糖の発酵で生じるガスで便通を促す","腸管内で生じた有害物質を吸着する","腸管の運動を低下させ、水分や電解質の分泌を抑える"],"answer":0,"why":"ＤＳＳは便に含まれる水分を増やして排便を促す。麦芽糖を腸内細菌が分解したときに生じるガスを利用するのはマルツエキスである。","page":117},
+{"id":"B-07","area":"胃腸の薬・駆虫薬","type":"作用→成分","q":"消化管の平滑筋に直接働いて胃腸の痙攣を鎮め、胃液分泌を抑える作用は見出されていない成分はどれか。","choices":["ブチルスコポラミン臭化物","ロートエキス","オキセサゼイン","パパベリン塩酸塩"],"answer":3,"why":"パパベリン塩酸塩は自律神経を介さず平滑筋に働く。オキセサゼインには局所麻酔作用に加え、胃液の分泌を抑える作用もあるとされる。","page":121},
+{"id":"B-08","area":"胃腸の薬・駆虫薬","type":"注意・副作用","q":"メトヘモグロビン血症を起こすおそれから、６歳未満の小児への使用を避ける必要がある局所麻酔成分はどれか。","choices":["パパベリン塩酸塩","オキセサゼイン","アミノ安息香酸エチル","メチルオクタトロピン臭化物"],"answer":2,"why":"アミノ安息香酸エチルではメトヘモグロビン血症に注意する。同じ局所麻酔成分のオキセサゼインは、小児での安全性が確立しておらず、１５歳未満では使用を避ける。","page":122},
+{"id":"B-09","area":"胃腸の薬・駆虫薬","type":"注意・副作用","q":"服用後に一時的に物が黄色く見えることがあり、耳鳴りや口渇も挙げられている駆虫成分はどれか。","choices":["サントニン","カイニン酸","パモ酸ピルビニウム","ピペラジンリン酸塩"],"answer":0,"why":"サントニンでは物が黄色く見えることがある。パモ酸ピルビニウムで赤くなることがあるのは尿や糞便である。","page":126},
+{"id":"B-10","area":"心臓・血液の薬","type":"漢方・生薬","q":"ウシの胆嚢に生じた結石を基原とし、強心作用のほか、興奮を静める作用もあるとされる生薬はどれか。","choices":["センソ","ゴオウ","ジャコウ","ロクジョウ"],"answer":1,"why":"ゴオウはウシの胆嚢内の結石に由来する。センソはヒキガエル類の耳腺の分泌物、ジャコウは雄のジャコウジカの麝香腺の分泌物に由来する。","page":127},
+{"id":"B-11","area":"心臓・血液の薬","type":"成分→作用","q":"大豆油不けん化物（ソイステロール）には、コレステロールに関してどのような働きがあるとされるか。","choices":["代謝されやすいコレステロールエステルを形成する","ＬＤＬ等の異化排泄を促し、ＨＤＬの産生を高める","コレステロールからの過酸化脂質の生成を抑える","腸管でコレステロールの吸収を抑える"],"answer":3,"why":"ソイステロールは腸管での吸収を抑える。大豆由来のポリエンホスファチジルコリンは、コレステロールと結合して肝臓での代謝を促す目的で用いられる。","page":130},
+{"id":"B-12","area":"心臓・血液の薬","type":"作用→成分","q":"ビタミンＢ１２を構成する金属を補い、骨髄での造血機能を高める目的で鉄製剤に配合されるのはどれか。","choices":["硫酸マンガン","硫酸銅","硫酸コバルト","フマル酸第一鉄"],"answer":2,"why":"コバルトはビタミンＢ１２の構成成分である。硫酸銅は、補った鉄を利用してヘモグロビンが作られるのを助けるために配合される。","page":133},
+{"id":"B-13","area":"心臓・血液の薬","type":"成分→作用","q":"ユビデカレノンが血液循環を改善するとされる仕組みはどれか。","choices":["心筋の酸素利用効率を高めて収縮力を高める","ニコチン酸を遊離して末梢の血液循環を改善する","高血圧などで毛細血管を補強する","末梢の血行を促してうっ血を除く"],"answer":0,"why":"ユビデカレノンは心筋が酸素を効率よく利用できるようにして収縮力を高めるとされる。ニコチン酸を遊離するのはヘプロニカートなどである。","page":134},
+{"id":"C-01","area":"痔・泌尿器・婦人薬","type":"成分→作用","q":"内用痔疾用薬で、カルバゾクロムに期待される止血の仕組みはどれか。","choices":["血管を収縮させる","毛細血管を補強する","粘膜の表面に不溶性の膜を作る","肛門周囲の末梢血管の血行を促す"],"answer":1,"why":"カルバゾクロムは毛細血管を強くして出血を抑えるとされる。血管収縮による止血は外用のアドレナリン作動成分に期待される働き。","page":140},
+{"id":"C-02","area":"痔・泌尿器・婦人薬","type":"漢方・生薬","q":"内用痔疾用薬で主に止血を目的に用いる生薬のうち、エンジュの成熟果実を使うのはどれか。","choices":["カイカ","シコン","セイヨウトチノミ","カイカク"],"answer":3,"why":"カイカクはエンジュの成熟果実、カイカは同じ植物のつぼみを使う。どちらも主に止血を期待して用いるため、使う部位で区別する。","page":140},
+{"id":"C-03","area":"痔・泌尿器・婦人薬","type":"漢方・生薬","q":"クマコケモモの葉を使い、尿中に出る分解代謝物の抗菌作用を期待して用いる生薬はどれか。","choices":["ウワウルシ","カゴソウ","キササゲ","ソウハクヒ"],"answer":0,"why":"ウワウルシには利尿と尿路の殺菌消毒が期待される。カゴソウも残尿感に用いるが、原料はウツボグサの花穂。","page":142},
+{"id":"C-04","area":"痔・泌尿器・婦人薬","type":"漢方・生薬","q":"滞っている月経を促す作用を期待して配合される生薬のうち、ハマスゲの根茎を使うのはどれか。","choices":["センキュウ","サフラン","コウブシ","トウキ"],"answer":2,"why":"コウブシはハマスゲの根茎を使う。サフランも月経を促す作用を期待して配合されるが、使う部位は柱頭。","page":145},
+{"id":"C-05","area":"痔・泌尿器・婦人薬","type":"成分→作用","q":"婦人薬にアミノエチルスルホン酸（タウリン）とグルクロノラクトンを配合する共通の目的はどれか。","choices":["滋養強壮","血行の促進","胃腸症状の緩和","利尿"],"answer":0,"why":"タウリンとグルクロノラクトンは滋養強壮を目的に用いられる。血行の促進を目的とする成分にはビタミンＥがある。","page":146},
+{"id":"C-06","area":"アレルギー・鼻・目の薬","type":"注意・副作用","q":"手引きで、ショック、肝機能障害、血小板減少の３つがまれな重篤な副作用として挙げられた抗ヒスタミン成分はどれか。","choices":["ロラタジン","メキタジン","アゼラスチン","エメダスチン"],"answer":1,"why":"この３つの副作用が明記されているのはメキタジン。ロラタジンなども抗ヒスタミン成分だが、この記載は成分全体に共通する説明ではない。","page":150},
+{"id":"C-07","area":"アレルギー・鼻・目の薬","type":"注意・副作用","q":"鼻炎用内服薬で、他のアドレナリン作動成分より中枢神経系への作用が強く、不眠や神経過敏に注意する成分はどれか。","choices":["フェニレフリン塩酸塩","メチルエフェドリン塩酸塩","ベラドンナ総アルカロイド","プソイドエフェドリン塩酸塩"],"answer":3,"why":"プソイドエフェドリン塩酸塩は中枢神経系への作用が特に強い。メチルエフェドリン塩酸塩とは、長期連用による薬物依存のおそれがある点が共通する。","page":151},
+{"id":"C-08","area":"アレルギー・鼻・目の薬","type":"成分→作用","q":"点鼻薬のクロモグリク酸ナトリウムは、鼻アレルギー症状の緩和を目的にどのように働くか。","choices":["鼻粘膜の血管を収縮させる","局所麻酔により鼻粘膜の過敏性を抑える","肥満細胞からのヒスタミンの遊離を抑える","鼻粘膜を殺菌消毒して二次感染を防ぐ"],"answer":2,"why":"クロモグリク酸ナトリウムはヒスタミンが肥満細胞から放出されるのを抑える。鼻粘膜の血管を収縮させるのはナファゾリン塩酸塩など。","page":156},
+{"id":"C-09","area":"アレルギー・鼻・目の薬","type":"注意・副作用","q":"点鼻薬を過度に使うと、鼻粘膜の血管が逆に拡張し、二次充血を招くことがある。この原因となる成分の種類はどれか。","choices":["局所麻酔成分","アドレナリン作動成分","殺菌消毒成分","抗ヒスタミン成分"],"answer":1,"why":"血管を収縮させるアドレナリン作動成分は、使いすぎると血管が反応しにくくなる。局所麻酔成分は鼻粘膜の過敏性や痛み、痒みを抑える目的で使う。","page":156},
+{"id":"C-10","area":"アレルギー・鼻・目の薬","type":"作用→成分","q":"眼粘膜のタンパク質と結合して皮膜を作り、外部の刺激から目を保護する目的で配合される収斂成分はどれか。","choices":["硫酸亜鉛水和物","コンドロイチン硫酸ナトリウム","アラントイン","プラノプロフェン"],"answer":0,"why":"硫酸亜鉛水和物は眼粘膜に皮膜を作る。名前に同じ「硫酸」が入るコンドロイチン硫酸ナトリウムは、角膜の乾燥を防ぐ目的で用いられる。","page":161},
+{"id":"C-11","area":"アレルギー・鼻・目の薬","type":"作用→成分","q":"パントテン酸カルシウムと同じく、自律神経系の伝達物質の産生に重要で、目の調節機能の回復を促す目的で用いる成分はどれか。","choices":["ビタミンＡ","ビタミンＢ６","パンテノール","ビタミンＥ"],"answer":2,"why":"パンテノールは目の調節機能の回復を助ける目的で用いる。ビタミンＢ６も神経伝達物質の合成に関わるが、手引きで挙げられる目的は疲れ目などの改善。","page":163},
+{"id":"C-12","area":"皮膚・歯・口の薬","type":"作用→成分","q":"活性酸素による酸化に加え、酸素の泡で傷口を物理的に洗浄する作用をもつ殺菌消毒成分はどれか。","choices":["アクリノール","ヨードチンキ","消毒用エタノール","オキシドール"],"answer":3,"why":"オキシドールは過酸化水素が分解するときに生じる泡で傷口を洗浄する。ヨードチンキの殺菌消毒作用はヨウ素による酸化を利用する。","page":165},
+{"id":"D-01","area":"皮膚・歯・口の薬","type":"成分→作用","q":"みずむし・たむし用薬のピロールニトリンは、どのように皮膚糸状菌の増殖を抑えるか。","choices":["患部を酸性にする","菌の呼吸や代謝を妨げる","細胞膜を構成する成分の産生を妨げる","細胞膜での物質の輸送を妨げる"],"answer":1,"why":"ピロールニトリンは菌の呼吸や代謝を妨げる。患部を酸性にするのはウンデシレン酸で、物質の輸送を妨げるのはシクロピロクスオラミン。","page":177},
+{"id":"D-02","area":"皮膚・歯・口の薬","type":"作用→成分","q":"細菌の細胞壁の合成を阻害して抗菌作用を示す、化膿性皮膚疾患用薬の成分はどれか。","choices":["スルファジアジン","ホモスルファミン","スルフイソキサゾール","バシトラシン"],"answer":3,"why":"バシトラシンは細菌の細胞壁が作られるのを妨げる。他の３成分はサルファ剤で、阻害するのは細菌のＤＮＡ合成。","page":174},
+{"id":"D-03","area":"皮膚・歯・口の薬","type":"作用→成分","q":"歯槽膿漏の外用薬で、炎症を起こした歯周組織の修復を促す目的で配合される成分はどれか。","choices":["アラントイン","カルバゾクロム","グリチルリチン酸二カリウム","グリチルレチン酸"],"answer":0,"why":"組織の修復にはアラントインが用いられる。カルバゾクロムは出血を抑え、グリチルリチン酸二カリウムとグリチルレチン酸は炎症を和らげる目的で用いられる。","page":180},
+{"id":"D-04","area":"皮膚・歯・口の薬","type":"漢方・生薬","q":"口内炎用薬で組織の修復促進や抗菌作用を期待して用いるシコンは、何を基原とするか。","choices":["カミツレの頭花","クチナシの果実","ムラサキの根","チョウジの蕾又は葉から得た精油"],"answer":2,"why":"シコンにはムラサキの根を用いる。歯痛薬に使われるサンシシはクチナシの果実、歯槽膿漏薬に使われるカミツレは頭花に由来する。","page":181},
+{"id":"D-05","area":"漢方・生薬・滋養強壮・禁煙","type":"注意・副作用","q":"コーヒーなどで口の中が酸性になった後、ニコチンの咀嚼剤の使用をしばらく避ける理由はどれか。","choices":["血中ニコチン濃度が急に高まるため","アドレナリン作動成分の作用が強まるため","唾液が増えてニコチンを飲み込むため","口腔粘膜からのニコチンの吸収が低下するため"],"answer":3,"why":"口の中が酸性になるとニコチンが吸収されにくい。唾液が増えてニコチンを飲み込んでしまうのは、菓子のガムのように噛んだ場合。","page":184},
+{"id":"D-06","area":"漢方・生薬・滋養強壮・禁煙","type":"成分→作用","q":"ビタミンＤが骨の形成を助けるのは、どのような働きによるか。","choices":["腸管でのカルシウム吸収と尿細管での再吸収を促す","体内の脂質を酸化から守り、細胞の活動を助ける","赤血球の形成を助け、神経機能を正常に保つ","脂質の代謝に関わり、皮膚や粘膜の機能を正常に保つ"],"answer":0,"why":"ビタミンＤは腸管と尿細管の両方でカルシウムの取り込みを促す。脂質を酸化から守るのはビタミンＥ、脂質の代謝に関わるのはビタミンＢ２。","page":186},
+{"id":"D-07","area":"漢方・生薬・滋養強壮・禁煙","type":"漢方・生薬","q":"体力中等度以下で疲れやすく、汗をかきやすい人の、筋肉にしまりのない水ぶとりに適すとされる処方はどれか。","choices":["防風通聖散","大柴胡湯","防已黄耆湯","黄連解毒湯"],"answer":2,"why":"疲れやすく汗をかきやすい人の水ぶとりには防已黄耆湯が適すとされる。防風通聖散は体力が充実し、腹部の皮下脂肪が多く便秘がちな人に用いる。","page":194},
+{"id":"D-08","area":"漢方・生薬・滋養強壮・禁煙","type":"漢方・生薬","q":"通例、マツホドの菌核の外層をほとんど除いたものを基原とし、利尿、健胃、鎮静などの作用を期待して用いる生薬はどれか。","choices":["サンザシ","ブクリョウ","カッコン","レンギョウ"],"answer":1,"why":"ブクリョウの基原はマツホドの菌核。サンザシも健胃作用が期待されるが、こちらはサンザシやオオミサンザシの偽果を用いる。","page":197},
+{"id":"D-09","area":"消毒薬・殺虫剤・検査薬","type":"注意・副作用","q":"酸性の洗剤と混ざると有毒な塩素ガスが発生するため、混用を避ける必要がある消毒成分はどれか。","choices":["エタノール","イソプロパノール","次亜塩素酸ナトリウム","クレゾール石ケン液"],"answer":2,"why":"次亜塩素酸ナトリウムは塩素系で、酸性洗剤との混合に注意する。エタノールとイソプロパノールは揮発しやすく、引火に注意が必要なアルコール類。","page":200},
+{"id":"D-10","area":"消毒薬・殺虫剤・検査薬","type":"作用→成分","q":"シラミの駆除を目的とする製品で、人体に直接適用される殺虫成分はどれか。","choices":["フェノトリン","ペルメトリン","フタルスリン","プロポクスル"],"answer":0,"why":"フェノトリンはシラミ駆除用の製品で人体に直接使われる。ペルメトリンとフタルスリンも同じピレスロイド系だが、この用途に該当するのはフェノトリンだけ。","page":204},
+{"id":"D-11","area":"消毒薬・殺虫剤・検査薬","type":"成分→作用","q":"昆虫成長阻害成分のジフルベンズロンは、どのように幼虫の成長を妨げるか。","choices":["幼若ホルモンに似た働きで蛹になるのを妨げる","脱皮時に新しい外殻が作られるのを妨げる","神経細胞に直接作用して神経伝達を妨げる","アセチルコリンエステラーゼを可逆的に阻害する"],"answer":1,"why":"ジフルベンズロンは新しい外殻の形成を妨げるため、幼虫が正常に脱皮できなくなる。幼若ホルモンに似た作用を示すのはメトプレンやピリプロキシフェン。","page":205},
+{"id":"D-12","area":"消毒薬・殺虫剤・検査薬","type":"注意・副作用","q":"妊娠検査薬で、非特異的な反応による偽陽性の原因として挙げられているのはどれか。","choices":["検査時期が早く尿中ｈＣＧが検出感度に達していない","尿の放置で雑菌が繁殖し、尿中成分の分解が進んでいる","腫瘍化した細胞がｈＣＧを産生している","尿中に高濃度のタンパク質や糖が含まれている"],"answer":3,"why":"高濃度のタンパク尿や糖尿では非特異的な反応で偽陽性になることがある。腫瘍化した細胞がｈＣＧを作る場合は、妊娠していなくてもｈＣＧ自体が存在する。","page":211}]</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const data=JSON.parse(el("qdata").textContent);
+const demo=data.some(q=>/^demo[1-4]$/.test(q.id));
+if(demo){
+  const note=document.createElement("div");
+  note.className="warn";
+  note.textContent="動作確認用の仮問題です。手引きの頁番号も仮です。";
+  el("setup").before(note);
+}
+function add(parent,tag,text){
+  const node=document.createElement(tag);
+  node.textContent=text;
+  parent.append(node);
+  return node;
+}
+const key="touhan-quiz:wrong";
+let wrong=new Set();
+function unavailable(){el("storage").textContent="この環境では記録を保存できません。このページを開いている間は復習できます。"}
+try{
+  const ids=JSON.parse(localStorage.getItem(key)||"[]");
+  if(Array.isArray(ids))wrong=new Set(ids.map(String));
+  el("theme").value=localStorage.getItem("touhan-quiz:theme")||"";
+}catch{unavailable()}
+function save(){
+  try{
+    if(wrong.size)localStorage.setItem(key,JSON.stringify([...wrong]));
+    else localStorage.removeItem(key);
+  }catch{unavailable()}
+}
+function theme(){
+  if(el("theme").value)document.documentElement.dataset.theme=el("theme").value;
+  else delete document.documentElement.dataset.theme;
+}
+theme();
+el("theme").onchange=()=>{
+  theme();
+  try{localStorage.setItem("touhan-quiz:theme",el("theme").value)}catch{unavailable()}
+};
+for(const area of new Set(data.map(q=>q.area)))add(el("areas"),"option",area).value=area;
+const missed=q=>wrong.has(String(q.id));
+function pool(){
+  return data.filter(q=>(!el("area").value||el("area").value===q.area)&&(!el("review").checked||missed(q)));
+}
+function limit(){
+  const value=document.querySelector('input[name="limit"]:checked').value;
+  return value==="all"?data.length:Number(value);
+}
+function update(){
+  const n=pool().length;
+  el("info").textContent=n?"対象 "+n+"問のうち "+Math.min(n,limit())+"問を出題します。":"条件に合う問題がありません。";
+  el("start").disabled=!n;
+  el("saved").textContent="まちがえた問題の記録（全分野） "+data.filter(missed).length+"問";
+  el("clear").disabled=!wrong.size;
+}
+el("setup").onchange=update;
+el("clear").onclick=()=>{
+  if(!confirm("全分野のまちがえた問題の記録を消しますか？"))return;
+  wrong.clear();save();el("review").checked=false;update();
+};
+function shuffle(items){
+  const a=items.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+let deck=[],responses=[];
+function show(id){
+  for(const name of ["setup","quiz","result"])el(name).hidden=name!==id;
+  const heading=el(id).querySelector("h2");
+  heading.focus({preventScroll:true});
+  el(id).scrollIntoView({block:"start"});
+}
+function begin(items,n=items.length){
+  if(!items.length)return;
+  deck=shuffle(items).slice(0,n);
+  responses=[];
+  ask();
+}
+function ask(){
+  const i=responses.length,q=deck[i];
+  el("position").textContent="第 "+(i+1)+" 問 / 全 "+deck.length+" 問　"+q.area;
+  el("bar").max=deck.length;
+  el("bar").value=i;
+  el("question").textContent=q.q;
+  el("feedback").hidden=el("next").hidden=true;
+  el("choices").replaceChildren();
+  const order=shuffle([0,1,2,3]);
+  order.forEach((index,k)=>{
+    const b=add(el("choices"),"button","");
+    b.className="tb";
+    add(b,"b",k+1);
+    const label=add(b,"span",q.choices[index]);
+    b.onclick=()=>{
+      if(responses.length!==i)return;
+      const ok=index===q.answer;
+      responses.push({q,index,ok});
+      if(ok)wrong.delete(String(q.id));else wrong.add(String(q.id));
+      save();
+      el("bar").value=i+1;
+      const buttons=el("choices").children;
+      for(const button of buttons)button.disabled=true;
+      const correct=order.indexOf(q.answer);
+      buttons[correct].classList.add("right");
+      buttons[correct].lastElementChild.textContent+="（正解）";
+      if(!ok){b.classList.add("wrong");label.textContent+="（あなたの回答）"}
+      el("verdict").textContent=ok?"正解です！":"不正解です";
+      el("correct").textContent="正解は "+(correct+1)+"　"+q.choices[q.answer];
+      el("why").textContent="解説　"+q.why;
+      el("page").textContent="手引きPDF "+q.page+"頁"+(demo?"（仮）":"");
+      el("feedback").className=ok?"memo":"warn";
+      el("next").textContent=i+1===deck.length?"結果を見る":"次へ";
+      el("feedback").hidden=el("next").hidden=false;
+      el("feedback").focus({preventScroll:true});
+      el("next").scrollIntoView({block:"nearest"});
+      el("feedback").scrollIntoView({block:"nearest"});
+    };
+  });
+  show("quiz");
+}
+function result(){
+  const stats=new Map();
+  el("stats").replaceChildren();el("misses").replaceChildren();
+  let score=0;
+  for(const {q,index,ok} of responses){
+    if(!stats.has(q.area))stats.set(q.area,{total:0,correct:0});
+    const group=stats.get(q.area);
+    group.total++;
+    if(ok){score++;group.correct++;continue}
+    const row=add(el("misses"),"li","");
+    add(row,"strong",q.q);
+    add(row,"div","あなたの回答　"+q.choices[index]).className="muted";
+    add(row,"div","正解　"+q.choices[q.answer]);
+    add(row,"div",q.why).className="muted";
+  }
+  for(const [area,g] of stats)add(el("stats"),"li",area+"　"+g.correct+" / "+g.total+"問正解");
+  el("score").textContent=score+" / "+deck.length+"問正解（"+Math.round(score*100/deck.length)+"点）";
+  el("retry").hidden=score===deck.length;
+  el("perfect").hidden=score!==deck.length;
+  show("result");
+}
+el("start").onclick=()=>begin(pool(),limit());
+el("next").onclick=()=>responses.length===deck.length?result():ask();
+el("retry").onclick=()=>begin(responses.filter(r=>!r.ok).map(r=>r.q));
+el("quit").onclick=el("home").onclick=()=>{el("review").checked=false;update();show("setup")};
+update();
+</script>
+</body>
+</html>
